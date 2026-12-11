@@ -14,7 +14,7 @@ const paths = {
 };
 const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name] || paths.document}</svg>`;
 const tools = [
- {"id":"skp-2027","name":"SKP 2027","href":"skp-2027.html","category":"administrasi","icon":"document","tone":"sage","description":"Buka file SKP, filter data, lalu salin isi tiap sel."},
+ {"id":"skp-2027","name":"SKP 2027","href":"skp-2027.html","category":"administrasi","icon":"document","tone":"sage","description":"Cari dan filter data SKP, lalu salin isi tiap sel."},
  {
   "id": "link-pengajaran",
   "name": "Pengajaran",
