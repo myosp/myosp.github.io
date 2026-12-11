@@ -12,7 +12,7 @@
     .skp-actions, .skp-filters, .skp-pages { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 14px; margin: 12px 0; }
     .skp-actions p, .skp-status { margin: 0; color: var(--muted); font-size: 13px; }
     .skp-actions a { text-decoration: underline; }
-    .skp input[type=file], .skp input[type=search], .skp select, .skp-pages button { width: auto; min-height: 36px; font: inherit; }
+    .skp input[type=search], .skp select, .skp-pages button { width: auto; min-height: 36px; font: inherit; }
     .skp-filters label { display: grid; gap: 3px; min-width: 0; max-width: 100%; font-size: 12px; }
     .skp-filters input, .skp-filters select, .skp-pages button { padding: 5px 9px; border: 1px solid var(--line); background: var(--surface); border-radius: 5px; }
     .skp-filters input[type=search] { width: min(260px, 100%); }
@@ -27,23 +27,22 @@
     .skp-cell button:hover { background: var(--soft); }
     .skp-pages { align-items: center; }
   </style>
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
-  <script src="skp.js" defer></script>
+  <script src="skp.js?v=langsung" defer></script>
 </head>
 <body>
   <header class="header"><div class="wrap nav"><a class="brand" href="./">myOSP</a><nav aria-label="Navigasi utama"><a href="./#tools">← Beranda</a></nav></div></header>
   <main class="wrap skp">
     <h1>SKP 2027</h1>
     <div class="skp-actions">
-      <div><label for="skp-files">Pilih file Excel SKP</label><br><input id="skp-files" type="file" accept=".xlsx" multiple></div>
-      <p>Pilih kelima file sekaligus. File diproses di browser Anda. <a href="https://drive.google.com/drive/folders/1egp3XVe6Y5CGKizWZwbBhFGbfOXt8LjJ" target="_blank" rel="noopener noreferrer">Buka folder sumber</a>.</p>
+      <p><a href="https://drive.google.com/drive/folders/1egp3XVe6Y5CGKizWZwbBhFGbfOXt8LjJ" target="_blank" rel="noopener noreferrer">Buka sumber Excel</a></p>
     </div>
-    <p class="skp-status" id="skp-load" role="status">Pilih file Excel untuk menampilkan tabel.</p>
+    <p class="skp-status" id="skp-load" role="status">Memuat data SKP…</p>
+    <button id="skp-retry" type="button" hidden>Muat ulang data</button>
     <section id="skp-results" aria-label="Data SKP" hidden>
       <div class="skp-filters">
         <label>Cari data<input id="skp-search" type="search" placeholder="Cari RHK, IKI, atau target"></label>
         <label>Unit<select id="skp-unit"><option value="">Semua unit</option></select></label>
-        <label>Tab sumber<select id="skp-sheet"><option value="">Semua tab</option></select></label>
+        <label>Tabel sumber<select id="skp-sheet"><option value="">Semua tabel</option></select></label>
         <label>Aspek<select id="skp-aspect"><option value="">Semua aspek</option></select></label>
       </div>
       <div class="skp-grid" role="region" aria-label="Tabel SKP, gulir untuk melihat kolom lainnya" tabindex="0">
@@ -52,7 +51,7 @@
       <div class="skp-pages"><button id="skp-prev" type="button">Sebelumnya</button><button id="skp-next" type="button">Berikutnya</button><p class="skp-status" id="skp-count" role="status"></p></div>
       <p class="sr-only" id="skp-copy-status" role="status"></p>
     </section>
-    <noscript><p>Aktifkan JavaScript untuk membaca Excel dan menyalin data.</p></noscript>
+    <noscript><p>Aktifkan JavaScript untuk menampilkan dan menyalin data SKP.</p></noscript>
   </main>
 </body>
 </html>
