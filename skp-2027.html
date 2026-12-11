@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SKP 2027 — myOSP</title>
+  <link rel="icon" href="assets/myosp-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .skp { padding-top: 22px; padding-bottom: 30px; }
+    .skp h1 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 8px; }
+    .skp-actions, .skp-filters, .skp-pages { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 14px; margin: 12px 0; }
+    .skp-actions p, .skp-status { margin: 0; color: var(--muted); font-size: 13px; }
+    .skp-actions a { text-decoration: underline; }
+    .skp input[type=file], .skp input[type=search], .skp select, .skp-pages button { width: auto; min-height: 36px; font: inherit; }
+    .skp-filters label { display: grid; gap: 3px; min-width: 0; max-width: 100%; font-size: 12px; }
+    .skp-filters input, .skp-filters select, .skp-pages button { padding: 5px 9px; border: 1px solid var(--line); background: var(--surface); border-radius: 5px; }
+    .skp-filters input[type=search] { width: min(260px, 100%); }
+    .skp-grid { max-height: 65vh; overflow: auto; border: 1px solid var(--line); background: var(--surface); }
+    .skp table { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 13px; }
+    .skp th, .skp td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 5px 7px; vertical-align: top; text-align: left; }
+    .skp th { position: sticky; top: 0; z-index: 1; background: var(--soft); max-width: 245px; }
+    .skp tr:nth-child(even) td { background: var(--paper); }
+    .skp-cell { display: flex; align-items: start; gap: 6px; max-width: 260px; }
+    .skp-cell span { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .skp-cell button { flex: none; margin-left: auto; border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px; font-size: 11px; color: var(--accent); }
+    .skp-cell button:hover { background: var(--soft); }
+    .skp-pages { align-items: center; }
+  </style>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+  <script src="skp.js" defer></script>
+</head>
+<body>
+  <header class="header"><div class="wrap nav"><a class="brand" href="./">myOSP</a><nav aria-label="Navigasi utama"><a href="./#tools">← Beranda</a></nav></div></header>
+  <main class="wrap skp">
+    <h1>SKP 2027</h1>
+    <div class="skp-actions">
+      <div><label for="skp-files">Pilih file Excel SKP</label><br><input id="skp-files" type="file" accept=".xlsx" multiple></div>
+      <p>Pilih kelima file sekaligus. File diproses di browser Anda. <a href="https://drive.google.com/drive/folders/1egp3XVe6Y5CGKizWZwbBhFGbfOXt8LjJ" target="_blank" rel="noopener noreferrer">Buka folder sumber</a>.</p>
+    </div>
+    <p class="skp-status" id="skp-load" role="status">Pilih file Excel untuk menampilkan tabel.</p>
+    <section id="skp-results" aria-label="Data SKP" hidden>
+      <div class="skp-filters">
+        <label>Cari data<input id="skp-search" type="search" placeholder="Cari RHK, IKI, atau target"></label>
+        <label>Unit<select id="skp-unit"><option value="">Semua unit</option></select></label>
+        <label>Tab sumber<select id="skp-sheet"><option value="">Semua tab</option></select></label>
+        <label>Aspek<select id="skp-aspect"><option value="">Semua aspek</option></select></label>
+      </div>
+      <div class="skp-grid" role="region" aria-label="Tabel SKP, gulir untuk melihat kolom lainnya" tabindex="0">
+        <table aria-label="Data SKP"><thead id="skp-head"></thead><tbody id="skp-body"></tbody></table>
+      </div>
+      <div class="skp-pages"><button id="skp-prev" type="button">Sebelumnya</button><button id="skp-next" type="button">Berikutnya</button><p class="skp-status" id="skp-count" role="status"></p></div>
+      <p class="sr-only" id="skp-copy-status" role="status"></p>
+    </section>
+    <noscript><p>Aktifkan JavaScript untuk membaca Excel dan menyalin data.</p></noscript>
+  </main>
+</body>
+</html>
