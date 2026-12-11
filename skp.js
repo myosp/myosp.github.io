@@ -8,78 +8,6 @@ const skpColumns = [
   'Target Ketua Tim', 'Target', 'Target Anggota Tim', 'Target Tahunan'
 ];
 
-function isSkpHeader(row) {
-  const labels = row.map(skpKey);
-  return labels.some(label => /^(rencana hasil kerja|rencana kinerja atasan)/.test(label)) &&
-    labels.some(label => /^(iki |indikator kinerja individu)/.test(label));
-}
-
-function skpColumnName(heading) {
-  const label = skpKey(heading);
-  if (/^rencana (hasil kerja (pimpinan|atasan)|kinerja atasan)/.test(label)) return 'RHK Pimpinan/Atasan';
-  if (label.startsWith('rencana hasil kerja ketua tim')) return 'RHK Ketua Tim';
-  if (label.startsWith('rencana hasil kerja anggota tim')) return 'RHK Anggota Tim';
-  if (label.startsWith('rencana hasil kerja (+ renkin)')) return 'RHK';
-  if (label.startsWith('indikator kinerja individu')) return 'IKI';
-  if (label.startsWith('target ketua tim')) return 'Target Ketua Tim';
-  if (label.startsWith('target anggota tim')) return 'Target Anggota Tim';
-  if (label === 'target tahunan') return 'Target Tahunan';
-  if (label === 'iki ketua tim') return 'IKI Ketua Tim';
-  if (label === 'iki anggota tim') return 'IKI Anggota Tim';
-  if (label === 'target') return 'Target';
-  const quarter = label.match(/^target tw\s*([1-4])\b/);
-  return quarter ? 'Target TW ' + quarter[1] : skpText(heading).trim().replace(/\s+/g, ' ');
-}
-
-function excelColumnLabel(column) {
-  let label = '';
-  for (let n = column + 1; n > 0; n = Math.floor((n - 1) / 26)) {
-    label = String.fromCharCode(65 + (n - 1) % 26) + label;
-  }
-  return label;
-}
-
-function rowsFromSkp(grid, unit, sheet, merged = []) {
-  const rows = [];
-  let fields = [];
-  for (const [index, row] of grid.entries()) {
-    if (isSkpHeader(row)) {
-      const labels = row.map(skpColumnName);
-      const aspectCount = labels.filter(label => skpKey(label) === 'aspek').length;
-      let aspectIndex = 0;
-      const seen = new Map();
-      fields = labels.map((label, column) => {
-        if (!label) return 'Kolom ' + excelColumnLabel(column);
-        if (skpKey(label) === 'aspek') {
-          label = aspectCount > 1 ? ['Aspek Ketua Tim', 'Aspek Anggota Tim'][aspectIndex++] || 'Aspek' : 'Aspek';
-        }
-        const count = (seen.get(skpKey(label)) || 0) + 1;
-        seen.set(skpKey(label), count);
-        return count > 1 ? label + ' (' + count + ')' : label;
-      });
-      continue;
-    }
-    if (!fields.length) continue;
-    const content = row.map(skpKey).filter(Boolean);
-    if (!content.length || content[0].startsWith('*)') || content[0] === 'skp pejabat fungsional') continue;
-    const relevant = fields.some((key, col) => /^(RHK|IKI|Target|Aspek)(?:\s|$)/.test(key) && skpKey(row[col]));
-    if (!relevant) continue;
-    const values = new Map();
-    fields.forEach((key, column) => {
-      const value = skpText(row[column]);
-      if (key && value.trim()) values.set(key, value);
-    });
-    for (const {s, e} of merged) {
-      const key = fields[s.c];
-      if (s.c !== e.c || s.r >= index || index > e.r || !key || values.has(key)) continue;
-      const source = grid[s.r] || [];
-      if (!isSkpHeader(source) && skpKey(source[s.c])) values.set(key, skpText(source[s.c]));
-    }
-    rows.push({ unit, sheet, row: index + 1, values });
-  }
-  return rows;
-}
-
 function filterSkp(rows, { unit, sheet, aspect, query }) {
   const words = skpKey(query).split(' ').filter(Boolean);
   return rows.filter(row => {
@@ -94,7 +22,7 @@ function setupSkp() {
   const get = id => document.getElementById('skp-' + id);
   const controls = ['unit', 'sheet', 'aspect', 'search'].map(get);
   const pageSize = 25;
-  let rows = [], columns = [], page = 0, loadVersion = 0;
+  let rows = [], columns = [], page = 0;
 
   function render() {
     const [unit, sheet, aspect, query] = controls.map(control => control.value);
@@ -115,8 +43,8 @@ function setupSkp() {
           const copy = document.createElement('button');
           copy.type = 'button';
           copy.textContent = 'Salin';
-          const label = ['Unit', 'Tab sumber', 'Baris Excel'][index] || columns[index - 3];
-          copy.setAttribute('aria-label', 'Salin ' + label + ', baris Excel ' + row.row);
+          const label = ['Unit', 'Tabel sumber', 'Baris sumber'][index] || columns[index - 3];
+          copy.setAttribute('aria-label', 'Salin ' + label + ', baris sumber ' + row.row);
           copy.addEventListener('click', async () => {
             try {
               await navigator.clipboard.writeText(value);
@@ -158,7 +86,7 @@ function setupSkp() {
     const available = new Set(data.flatMap(row => [...row.values.keys()]));
     columns = [...skpColumns.filter(key => available.has(key)), ...[...available].filter(key => !skpColumns.includes(key))];
     const header = document.createElement('tr');
-    for (const label of ['Unit', 'Tab sumber', 'Baris Excel', ...columns]) {
+    for (const label of ['Unit', 'Tabel sumber', 'Baris sumber', ...columns]) {
       const th = document.createElement('th');
       th.scope = 'col';
       th.textContent = label;
@@ -176,34 +104,27 @@ function setupSkp() {
     render();
   }
 
-  get('files').addEventListener('change', async event => {
-    const version = ++loadVersion;
-    const files = [...event.target.files];
-    if (!files.length) return;
-    get('load').textContent = 'Membaca file Excel…';
-    if (!globalThis.XLSX) {
-      get('load').textContent = 'Pembaca Excel belum termuat. Periksa koneksi, lalu muat ulang halaman.';
-      return;
+  async function loadSnapshot() {
+    get('retry').hidden = true;
+    get('load').textContent = 'Memuat data SKP…';
+    try {
+      const response = await fetch('assets/data/skp-2027.json', { cache: 'no-cache' });
+      if (!response.ok) throw Error('Data SKP tidak tersedia');
+      const snapshot = await response.json();
+      if (!Array.isArray(snapshot.rows) || !snapshot.rows.length) throw Error('Data SKP kosong');
+      const data = snapshot.rows.map(row => ({ ...row, values: new Map(row.values) }));
+      show(data);
+      get('load').textContent = data.length + ' baris dari ' + new Set(data.map(row => row.unit)).size + ' unit.';
+    } catch {
+      get('load').textContent = 'Data SKP belum dapat dimuat.';
+      get('retry').hidden = false;
     }
-    const results = await Promise.allSettled(files.map(async file => {
-      const book = XLSX.read(await file.arrayBuffer());
-      const unit = file.name.replace(/\.xlsx$/i, '').replace(/^\d+\.\s*SKP\s*\d{4}\s*/i, '');
-      return book.SheetNames.flatMap(name => {
-        const sheet = book.Sheets[name];
-        const grid = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: false, defval: '', blankrows: true, range: 0 });
-        return rowsFromSkp(grid, unit, name, sheet['!merges']);
-      });
-    }));
-    if (version !== loadVersion) return;
-    const data = results.flatMap(result => result.status === 'fulfilled' ? result.value : []);
-    const missed = files.filter((file, index) => results[index].status !== 'fulfilled' || !results[index].value.length);
-    show(data);
-    const status = data.length ? data.length + ' baris SKP terbaca.' : 'Tidak ditemukan tabel dengan kolom RHK dan IKI.';
-    get('load').textContent = status + (missed.length ? ' Gagal dibaca atau format tidak cocok: ' + missed.map(file => file.name).join(', ') + '.' : '');
-  });
+  }
+  get('retry').addEventListener('click', loadSnapshot);
   controls.forEach(control => control.addEventListener(control.type === 'search' ? 'input' : 'change', () => { page = 0; render(); }));
   get('prev').addEventListener('click', () => { page--; render(); });
   get('next').addEventListener('click', () => { page++; render(); });
+  return loadSnapshot();
 }
 
 setupSkp();
