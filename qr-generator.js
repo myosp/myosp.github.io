@@ -28,7 +28,7 @@
     if (/\s/.test(text)) throw Error('Tautan tidak boleh mengandung spasi.');
     const withScheme = /^[a-z][a-z\d+.-]*:/i.test(text) ? text : `https://${text}`;
     let url;
-    try { url = new URL(withScheme); } catch { throw Error('Masukkan alamat tautan yang valid, misalnya myosp.github.io.'); }
+    try { url = new URL(withScheme); } catch { throw Error('Masukkan tautan yang valid, misalnya myosp.github.io.'); }
     if (!['http:', 'https:'].includes(url.protocol)) throw Error('Gunakan tautan dengan awalan http:// atau https://.');
     if (!url.hostname || (!url.hostname.includes('.') && url.hostname !== 'localhost' && !url.hostname.startsWith('['))) throw Error('Masukkan alamat situs yang lengkap, misalnya myosp.github.io.');
     if (url.username || url.password) throw Error('Gunakan tautan tanpa nama pengguna atau kata sandi.');
@@ -91,7 +91,7 @@
       exportBlob = demo ? undefined : blob;
       download.disabled = demo; copy.disabled = demo;
       destination.textContent = url; destination.hidden = demo;
-      status.textContent = demo ? 'Contoh pratinjau. Masukkan tautan untuk membuat kode QR.' : 'Kode QR siap diunduh. Periksa tautan tujuan sebelum dibagikan.';
+      status.textContent = demo ? 'Contoh kode QR ini mengarah ke beranda myOSP.' : 'Kode QR siap diunduh. Periksa tautan sebelum membagikan kode QR.';
       document.querySelector('#logo-badge').textContent = 'Logo kampus';
     } catch (failure) {
       if (ticket !== version) return;
@@ -116,7 +116,7 @@
       return;
     }
     const ticket = version;
-    status.textContent = url ? 'Memperbarui pratinjau…' : 'Menyiapkan contoh pratinjau…';
+    status.textContent = url ? 'Memperbarui pratinjau…' : 'Menyiapkan contoh kode QR…';
     timer = setTimeout(() => generate(url || 'https://myosp.github.io/', !url, ticket), immediate ? 0 : 250);
   }
   input.addEventListener('input', () => update());
@@ -135,12 +135,12 @@
   copy.addEventListener('click', async () => {
     if (!exportBlob) return;
     if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') {
-      notify('Penyalinan gambar tidak didukung peramban ini. Gunakan Unduh PNG.'); return;
+      notify('Peramban ini tidak mendukung penyalinan gambar. Pilih Unduh PNG.'); return;
     }
     try {
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': exportBlob })]);
       notify('Gambar kode QR berhasil disalin.');
-    } catch { notify('Gambar tidak dapat disalin. Izinkan akses papan klip atau gunakan Unduh PNG.'); }
+    } catch { notify('Gambar tidak dapat disalin. Izinkan akses ke papan klip atau pilih Unduh PNG.'); }
   });
   async function initialize() {
     input.disabled = true;

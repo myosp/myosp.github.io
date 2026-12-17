@@ -78,7 +78,7 @@
     end.disabled = !range;
     end.required = range;
     end.min = start.value || '1900-01-01';
-    document.querySelector('#tanggal-mulai-label').innerHTML = `${range ? 'Mulai tanggal' : 'Tanggal izin'} <span aria-hidden="true">*</span>`;
+    document.querySelector('#tanggal-mulai-label').innerHTML = `${range ? 'Tanggal mulai' : 'Tanggal izin'} <span aria-hidden="true">*</span>`;
     validateRange();
   }
   function fitLetterContent() {
@@ -101,14 +101,14 @@
     setText('#preview-unit', data.unit, 'Unit kerja');
     setText('#preview-period', data.dates, 'Tanggal izin');
     setText('#preview-reason', data.reason, 'Alasan izin atau cuti');
-    setText('#preview-date', data.created, 'Tanggal dibuat');
+    setText('#preview-date', data.created, 'Tanggal surat');
     setText('#preview-signature', data.name, 'Nama pemohon');
     document.querySelector('#preview-nip').textContent = data.nip ? `NIP. ${data.nip}` : 'NIP. —';
     document.querySelector('#mulai-day').textContent = displayDate(start.value);
     document.querySelector('#akhir-day').textContent = isRange() ? displayDate(end.value) : '';
     document.querySelector('#surat-day').textContent = displayDate(created.value);
     document.querySelector('#reason-count').textContent = String(reason.value.length);
-    if (data.reason && !fitLetterContent()) reason.setCustomValidity('Isi surat terlalu panjang untuk satu halaman A4. Ringkas alasan atau unit kerja.');
+    if (data.reason && !fitLetterContent()) reason.setCustomValidity('Persingkat alasan izin atau cuti agar surat muat di satu halaman A4.');
     requestAnimationFrame(fitPreview);
   }
   function fitPreview() {
@@ -220,7 +220,7 @@
     doc.text(note, 29, y, { lineHeightFactor: 1.3 });
     if (y + note.length * 5 > 287) {
       if (!compact) return createPdf(data, assets, true);
-      throw Error('Isi surat terlalu panjang untuk satu halaman A4. Ringkas alasan atau unit kerja.');
+      throw Error('Persingkat alasan izin atau cuti agar surat muat di satu halaman A4.');
     }
     return doc;
   }
@@ -259,7 +259,7 @@
       fragment.append(item);
     });
     personResults.replaceChildren(fragment);
-    personMessage.textContent = !matching.length ? 'Nama nggak ketemu. Coba kata kunci lain.' : matching.length > 5 ? 'Ketik nama lebih lengkap untuk mempersempit hasil.' : '';
+    personMessage.textContent = !matching.length ? 'Nama tidak ditemukan. Coba kata kunci lain.' : matching.length > 5 ? 'Ketik nama yang lebih lengkap untuk mempersempit hasil.' : '';
     personMessage.hidden = !personMessage.textContent;
     personMenu.hidden = false;
     lecturer.setAttribute('aria-expanded', 'true');
@@ -278,7 +278,7 @@
   lecturer.addEventListener('focus', renderSuggestions);
   lecturer.addEventListener('input', () => {
     selectedNip = '';
-    lecturer.setCustomValidity(lecturer.value ? 'Pilih nama dari daftar yang muncul.' : '');
+    lecturer.setCustomValidity(lecturer.value ? 'Pilih nama dari daftar.' : '');
     clearPerson.hidden = !lecturer.value;
     renderSuggestions();
   });
@@ -332,7 +332,7 @@
       const safeName = data.name.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
       doc.save(`surat-cuti-${safeName}-${data.createdIso}.pdf`);
       toast('PDF berhasil dibuat.');
-    } catch (error) { toast(error.message || 'PDF belum bisa dibuat. Coba lagi atau gunakan Cetak.'); }
+    } catch (error) { toast(error.message || 'PDF belum dapat dibuat. Coba lagi atau pilih Cetak.'); }
     finally { download.disabled = false; }
   });
   document.querySelector('#print-letter').addEventListener('click', () => { if (ready()) window.print(); });

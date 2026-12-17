@@ -38,7 +38,7 @@
     }
     y += 2; text('Mengajukan permohonan izin meninggalkan kantor pada jam kerja:');
     row('Hari/Tanggal', data.date || 'Tanggal izin'); row('Jam', data.start && data.end ? `${data.start} - ${data.end}` : 'Jam keluar - kembali'); row('Keperluan', data.reason || 'Keperluan izin');
-    space(68); y += 3; doc.text(`Makassar, ${data.created || 'Tanggal dibuat'}`, 181, y, {align:'right'}); y += 8;
+    space(68); y += 3; doc.text(`Makassar, ${data.created || 'Tanggal surat'}`, 181, y, {align:'right'}); y += 8;
     doc.text(['Mengetahui,','Atasan Langsung'], 65, y, {align:'center',lineHeightFactor:1.3}); doc.text('Pemohon,', 151, y, {align:'center'}); y += 29;
     function signature(name, nip, x) { doc.setFont('LetterSans','bold'); let size = 10.5; doc.setFontSize(size); while(doc.getTextWidth(name) > 74 && size > 7) doc.setFontSize(size -= .25); doc.text(name,x,y,{align:'center'}); const w = doc.getTextWidth(name); doc.line(x-w/2,y+0.7,x+w/2,y+0.7); doc.setFont('LetterSans','normal'); doc.setFontSize(10); doc.text(`NIP. ${nip}`,x,y+5,{align:'center'}); }
     signature(supervisor.name,supervisor.nip,65); signature(data.applicant?.name || 'Nama pemohon',data.applicant?.nip || '—',151);
@@ -49,8 +49,8 @@
     $('#team-fields').hidden = !team.checked;
     $('#member-error').hidden = !team.checked || members.length > 0;
     const badTime = !!(start.value && end.value && end.value <= start.value);
-    end.setCustomValidity(badTime ? 'Jam kembali harus setelah jam keluar pada hari yang sama.' : ''); $('#time-error').hidden = !badTime;
-    reason.setCustomValidity(reason.value && !clean(reason.value) ? 'Isi keperluan izin.' : '');
+    end.setCustomValidity(badTime ? 'Pilih jam kembali setelah jam keluar pada hari yang sama.' : ''); $('#time-error').hidden = !badTime;
+    reason.setCustomValidity(reason.value && !clean(reason.value) ? 'Jelaskan keperluan Anda.' : '');
     $('#tanggal-day').textContent = date($('#tanggal').value, true); $('#dibuat-day').textContent = date($('#dibuat').value, true);
     const list = $('#members'); list.replaceChildren(); members.forEach(person => { const li = document.createElement('li'), name = document.createElement('span'), remove = document.createElement('button'); name.textContent = person.name; remove.type='button'; remove.textContent='×'; remove.setAttribute('aria-label', `Hapus ${person.name}`); remove.addEventListener('click', () => { members = members.filter(p => p !== person); update(); }); li.append(name,remove); list.append(li); });
     const data = model();
@@ -61,7 +61,7 @@
     set('#preview-date', data.date || 'Tanggal izin');
     set('#preview-time', data.start && data.end ? `${data.start} - ${data.end}` : 'Jam keluar - kembali');
     set('#preview-reason', data.reason || 'Keperluan izin');
-    set('#preview-created', data.created || 'Tanggal dibuat');
+    set('#preview-created', data.created || 'Tanggal surat');
     set('#preview-supervisor', supervisor.name);
     set('#preview-signature', data.applicant?.name || 'Nama pemohon');
     set('#preview-signature-nip', `NIP. ${data.applicant?.nip || '—'}`);
@@ -99,7 +99,7 @@
         li.textContent = person.manual ? `Tambah “${person.name}”` : person.name;
         li.addEventListener('pointerdown', e => e.preventDefault()); li.addEventListener('click', () => choose(person)); list.append(li);
       });
-      message.textContent = matches.length ? '' : duplicate && isMember ? 'Nama sudah ditambahkan atau dipilih sebagai pemohon.' : 'Nama tidak ditemukan. Coba kata kunci lain.';
+      message.textContent = matches.length ? '' : duplicate && isMember ? 'Nama ini sudah terdaftar sebagai anggota tim atau pemohon.' : 'Nama tidak ditemukan. Coba kata kunci lain.';
       message.hidden = !message.textContent; active = terms.length && matches.length ? 0 : -1;
       menu.hidden = false; input.setAttribute('aria-expanded', 'true'); paint();
     }
@@ -115,7 +115,7 @@
   form.addEventListener('input',update); form.addEventListener('change',update);
   document.querySelectorAll('[data-today]').forEach(button=>button.addEventListener('click',()=> { const input=document.getElementById(button.dataset.today); input.value=today(); update(); input.focus(); }));
   $('#retry').addEventListener('click',load);
-  form.addEventListener('submit',e=> { e.preventDefault(); if(!ready()) return; try { pdf(model()).save(`surat-izin-${$('#tanggal').value}.pdf`); notify('PDF berhasil dibuat.'); } catch { notify('PDF belum bisa dibuat. Coba lagi.'); } });
-  $('#print').addEventListener('click',()=> { if(!ready()) return; try { const doc=pdf(model()); doc.autoPrint(); const url=URL.createObjectURL(doc.output('blob')); const win=window.open(url,'_blank'); if(!win) { URL.revokeObjectURL(url); notify('Izinkan pop-up untuk mencetak, atau unduh PDF.'); } else setTimeout(()=>URL.revokeObjectURL(url),60000); } catch { notify('Surat belum bisa dicetak. Coba unduh PDF.'); } });
+  form.addEventListener('submit',e=> { e.preventDefault(); if(!ready()) return; try { pdf(model()).save(`surat-izin-${$('#tanggal').value}.pdf`); notify('PDF berhasil dibuat.'); } catch { notify('PDF belum dapat dibuat. Silakan coba lagi.'); } });
+  $('#print').addEventListener('click',()=> { if(!ready()) return; try { const doc=pdf(model()); doc.autoPrint(); const url=URL.createObjectURL(doc.output('blob')); const win=window.open(url,'_blank'); if(!win) { URL.revokeObjectURL(url); notify('Izinkan jendela pop-up untuk mencetak surat atau pilih Unduh PDF.'); } else setTimeout(()=>URL.revokeObjectURL(url),60000); } catch { notify('Surat belum dapat dicetak. Pilih Unduh PDF untuk menyimpan surat.'); } });
   $('#dibuat').value=today(); update(); load();
 })();

@@ -19,7 +19,7 @@
       if (!markdown.trim() || !/^# (?:Pecut AI|Asisten Repo Starter Kit[^\r\n]*)(?:\r?\n|$)/.test(markdown)) throw Error('Format prompt tidak sesuai');
       text.value = markdown;
       copy.disabled = false;
-      status.textContent = 'Siap disalin · Markdown asli tetap utuh.';
+      status.textContent = 'Prompt siap disalin.';
     } catch {
       status.textContent = 'Prompt belum tersedia.';
       error.hidden = false;
@@ -41,11 +41,11 @@
     }
     clearTimeout(resetTimer);
     if (copied) {
-      copy.querySelector('span').textContent = 'Tersalin!';
-      status.textContent = 'Tersalin! Tempel ke percakapan agent di repo Anda.';
+      copy.querySelector('span').textContent = 'Tersalin';
+      status.textContent = 'Prompt berhasil disalin. Tempelkan ke percakapan dengan agen AI.';
       resetTimer = setTimeout(() => { copy.querySelector('span').textContent = 'Salin prompt'; }, 2500);
     } else {
-      status.textContent = 'Prompt sudah dipilih. Gunakan menu Salin di perangkat Anda atau tekan Ctrl/Cmd+C.';
+      status.textContent = 'Prompt sudah dipilih. Gunakan menu Salin atau tekan Ctrl+C (Windows) atau Cmd+C (Mac).';
     }
   });
   document.querySelector('#retry-prompt').addEventListener('click', load);

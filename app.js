@@ -19,21 +19,21 @@ const tools = [
   "name": "Pengajaran",
   "icon": "book",
   "tone": "sage",
-  "description": "SIAKAD dan e-learning, tinggal pilih.",
+  "description": "Akses SIAKAD dan kelas daring di EdLink.",
   "category": "tautan",
   "links": [
    {
     "id": "siakad",
     "name": "SIAKAD ATI Makassar",
     "href": "https://siakad.atim.ac.id/",
-    "description": "Urusan akademik, langsung ke SIAKAD.",
+    "description": "Kelola jadwal kuliah dan nilai mahasiswa.",
     "icon": "campus"
    },
    {
     "id": "edlink",
     "name": "EdLink",
     "href": "https://edlink.id/panel",
-    "description": "Kelas, materi, dan tugas. E-learning sat-set.",
+    "description": "Bagikan materi dan tugas melalui kelas daring.",
     "icon": "book"
    }
   ]
@@ -43,35 +43,35 @@ const tools = [
   "name": "Penelitian",
   "icon": "document",
   "tone": "lavender",
-  "description": "Skor SINTA, panduan riset, dan jurnal OSP.",
+  "description": "Lihat skor SINTA, panduan penelitian, dan Jurnal OSP.",
   "category": "tautan",
   "links": [
    {
     "id": "sinta-atim",
-    "name": "SINTA Score · Politeknik ATI Makassar",
+    "name": "Skor SINTA · Politeknik ATI Makassar",
     "href": "https://sinta.kemdiktisaintek.go.id/affiliations/authors/4470",
-    "description": "Cek skor dan jejak riset dosen se-kampus.",
+    "description": "Lihat skor dan publikasi dosen Politeknik ATI Makassar.",
     "icon": "campus"
    },
    {
     "id": "sinta-osp",
-    "name": "SINTA Score · Otomasi Sistem Permesinan",
+    "name": "Skor SINTA · Otomasi Sistem Permesinan",
     "href": "https://sinta.kemdiktisaintek.go.id/departments/authors/4470/A040E80D-C39D-4FD8-8030-A25F762D5C2E/E6F025F6-85A4-458F-B964-5C966BE5EA46",
-    "description": "Intip skor dan jejak riset keluarga OSP.",
+    "description": "Lihat skor dan publikasi dosen OSP.",
     "icon": "people"
    },
    {
     "id": "panduan-penelitian-mandiri",
     "name": "Panduan Penelitian Mandiri ATIM",
     "href": "https://drive.google.com/file/d/1BHWlIk0aUS-ZR-_g2jUpo_2TphJ2Pkdx/view",
-    "description": "Mau penelitian mandiri? Cek panduannya dulu.",
+    "description": "Pelajari ketentuan penelitian mandiri di Politeknik ATI Makassar.",
     "icon": "document"
    },
    {
     "id": "jurnal-osp",
     "name": "Jurnal OSP",
     "href": "https://journal.atim.ac.id/index.php/jeat/login?source=%2Findex.php%2Fjeat%2Fsubmissions#unassigned",
-    "description": "Masuk ke jurnal OSP, lanjut urus naskahmu.",
+    "description": "Masuk untuk mengelola naskah dan memantau statusnya.",
     "icon": "book"
    }
   ]
@@ -81,14 +81,14 @@ const tools = [
   "name": "Pengabdian",
   "icon": "people",
   "tone": "peach",
-  "description": "Panduan PKM untuk kegiatan pengabdian.",
+  "description": "Buka panduan pengabdian kepada masyarakat (PKM).",
   "category": "tautan",
   "links": [
    {
     "id": "panduan-pkm",
     "name": "Panduan PKM",
     "href": "https://drive.google.com/file/d/1Fn7PJejd6YXhX6dN12tM3JwRSUXeb8ZG/view",
-    "description": "Mau pengabdian? Cek panduan PKM dulu, biar siap jalan.",
+    "description": "Pelajari ketentuan dan tahapan pelaksanaan PKM.",
     "icon": "document"
    }
   ]
@@ -100,7 +100,7 @@ const tools = [
   "category": "prompt",
   "icon": "document",
   "tone": "lavender",
-  "description": "Siapkan asisten di repo Anda. Salin prompt · perlu fitur berbayar."
+  "description": "Siapkan asisten untuk folder kerja Anda. Memerlukan akses AI berbayar."
  },
  {
   "id": "surat-izin",
@@ -109,7 +109,7 @@ const tools = [
   "category": "administrasi",
   "icon": "document",
   "tone": "peach",
-  "description": "Izin keluar, sendiri atau bersama tim."
+  "description": "Buat surat izin keluar saat jam kerja untuk Anda atau tim."
  },
  {
   "id": "surat-cuti",
@@ -118,16 +118,16 @@ const tools = [
   "category": "administrasi",
   "icon": "calendar",
   "tone": "sage",
-  "description": "Isi data, unduh PDF, atau langsung cetak."
+  "description": "Buat surat izin atau cuti, lalu unduh PDF atau cetak."
  },
  {
   "id": "qr-generator",
-  "name": "QR Code Generator",
+  "name": "Pembuat Kode QR",
   "href": "qr-generator.html",
   "category": "utilitas",
   "icon": "qr",
   "tone": "lavender",
-  "description": "Ubah link jadi kode QR, lalu unduh."
+  "description": "Buat kode QR dari tautan dan unduh dalam format PNG."
  },
  {
   "id": "data-dosen",
@@ -136,7 +136,7 @@ const tools = [
   "category": "informasi",
   "icon": "people",
   "tone": "sage",
-  "description": "Copy data dosen langsung, biar nggak typo."
+  "description": "Cari dan salin nama, NIP, NIDN, dan jabatan dosen."
  },
  {
   "id": "data-plp",
@@ -145,9 +145,19 @@ const tools = [
   "category": "informasi",
   "icon": "people",
   "tone": "sage",
-  "description": "Copy nama, NIP, dan email PLP OSP."
+  "description": "Cari dan salin nama, NIP, atau email PLP."
  }
 ];
+// Keep common search terms available when display labels change.
+const searchTerms = {
+ 'qr-generator': 'QR Code Generator QR Generator link alat tools',
+ 'link-pengajaran': 'tautan penting link penting e-learning elearning',
+ 'link-penelitian': 'tautan penting link penting sinta score riset',
+ 'link-pengabdian': 'tautan penting link penting',
+ 'asisten-repo': 'prompt AI repo folder berkas laporan',
+ 'data-dosen': 'data jurusan copy email bidang keilmuan',
+ 'data-plp': 'data jurusan copy pranata laboratorium pendidikan'
+};
 const storage = { get(key,fallback){try{return JSON.parse(localStorage.getItem(key)) ?? fallback;}catch{return fallback;}},set(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}}};
 let favorites = storage.get('osp-favorites',[]);
 if(!Array.isArray(favorites)) favorites=[];
@@ -162,12 +172,12 @@ let toastTimer;
 function toast(message){const el=document.querySelector('#toast');el.textContent=message;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),3000);}
 function render(){
  const query=search.value.trim().toLocaleLowerCase('id');
- const shown=tools.filter(t=>(filter==='all'||(filter==='favorites'?favorites.includes(t.id):t.category===filter))&&`${t.name} ${t.category} ${t.description} ${(t.links || []).map(link=>`${link.name} ${link.description}`).join(' ')}`.toLocaleLowerCase('id').includes(query)).sort((a,b)=>a.name.localeCompare(b.name,'id',{sensitivity:'base',numeric:true}));
- grid.innerHTML=shown.map((t,i)=>`<article class="tool-card ${t.tone}" style="--i:${i}"><${t.href?'a':'button'} class="tool-open" ${t.href?`href="${t.href}"${t.external?' target="_blank" rel="noopener noreferrer"':''}`:`data-open="${t.id}" aria-haspopup="dialog"`} aria-label="${t.href || t.links?'Buka':'Lihat rencana'} ${t.name}${t.external?' (buka di tab baru)':''}"><div class="card-top"><span class="tool-icon">${icon(t.icon)}</span><span class="category-label">${t.group || (t.category==='utilitas'?'Tools':t.category==='informasi'?'Data & Info':t.category==='tautan'?'Link Penting':t.category==='prompt'?'PROMPT DEWA':t.category)}</span></div><h3>${t.name}${t.external?` <span class="external-indicator" aria-hidden="true">${icon('arrow')}</span>`:''}</h3><p>${t.description}</p>${t.links?`<span class="link-group-count">${t.links.length} tautan ${icon('arrow')}</span>`:''}</${t.href?'a':'button'}><button class="favorite-button" data-favorite="${t.id}" aria-label="Favorit ${t.name}" aria-pressed="${favorites.includes(t.id)}" title="Simpan sebagai favorit">${icon('star')}</button></article>`).join('');
+ const shown=tools.filter(t=>(filter==='all'||(filter==='favorites'?favorites.includes(t.id):t.category===filter))&&`${t.name} ${t.category} ${t.description} ${searchTerms[t.id] || ''} ${(t.links || []).map(link=>`${link.name} ${link.description}`).join(' ')}`.toLocaleLowerCase('id').includes(query)).sort((a,b)=>a.name.localeCompare(b.name,'id',{sensitivity:'base',numeric:true}));
+ grid.innerHTML=shown.map((t,i)=>`<article class="tool-card ${t.tone}" style="--i:${i}"><${t.href?'a':'button'} class="tool-open" ${t.href?`href="${t.href}"${t.external?' target="_blank" rel="noopener noreferrer"':''}`:`data-open="${t.id}" aria-haspopup="dialog"`} aria-label="${t.href || t.links?'Buka':'Lihat rencana'} ${t.name}${t.external?' (buka di tab baru)':''}"><div class="card-top"><span class="tool-icon">${icon(t.icon)}</span><span class="category-label">${t.group || (t.category==='utilitas'?'Alat':t.category==='informasi'?'Data Jurusan':t.category==='tautan'?'Tautan Penting':t.category==='prompt'?'Prompt AI':t.category)}</span></div><h3>${t.name}${t.external?` <span class="external-indicator" aria-hidden="true">${icon('arrow')}</span>`:''}</h3><p>${t.description}</p>${t.links?`<span class="link-group-count">${t.links.length} tautan ${icon('arrow')}</span>`:''}</${t.href?'a':'button'}><button class="favorite-button" data-favorite="${t.id}" aria-label="Favorit ${t.name}" aria-pressed="${favorites.includes(t.id)}" title="Simpan sebagai favorit">${icon('star')}</button></article>`).join('');
  document.querySelector('#result-count').textContent=`${shown.length} pilihan`;
  const empty=document.querySelector('#empty-state');empty.hidden=shown.length>0;
- empty.querySelector('h3').textContent=filter==='favorites'&&!query?'Belum ada favorit.':filter==='tautan'&&!query?'Belum ada link penting.':filter==='prompt'&&!query?'Belum ada prompt.':'Belum ketemu nih.';
- empty.querySelector('p').textContent=filter==='favorites'&&!query?'Tekan ikon bintang untuk menyimpan favorit.':filter==='tautan'&&!query?'Link penting akan ditambahkan di sini.':filter==='prompt'&&!query?'Prompt akan ditambahkan di sini.':'Coba kata kunci atau kategori lain.';
+ empty.querySelector('h3').textContent=filter==='favorites'&&!query?'Belum ada favorit':filter==='tautan'&&!query?'Belum ada tautan penting':filter==='prompt'&&!query?'Belum ada prompt':'Tidak ada hasil yang sesuai';
+ empty.querySelector('p').textContent=filter==='favorites'&&!query?'Pilih ikon bintang pada layanan untuk menyimpannya sebagai favorit.':filter==='tautan'&&!query?'Tautan penting akan ditampilkan di sini.':filter==='prompt'&&!query?'Prompt akan ditambahkan di sini.':'Gunakan kata kunci lain atau ubah kategori.';
  document.querySelectorAll('[data-filter]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.filter===filter));const badge=b.querySelector('span:not(.filter-star)');if(badge)badge.textContent=String(b.dataset.filter==='all'?tools.length:tools.filter(t=>t.category===b.dataset.filter).length);});
 }
 function openDialog({label,title,description,note,iconName,links=[]}){
@@ -211,16 +221,16 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click'
 document.querySelector('#reset-filters').addEventListener('click',()=>{filter='all';search.value='';render();search.focus();});
 grid.addEventListener('click',e=>{
  const favorite=e.target.closest('[data-favorite]');
- if(favorite){const id=favorite.dataset.favorite;const added=!favorites.includes(id);favorites=added?[...favorites,id]:favorites.filter(x=>x!==id);const persisted=storage.set('osp-favorites',favorites);render();document.querySelector(`[data-favorite="${id}"]`)?.focus({preventScroll:true});toast(persisted?(added?'Ditambahkan ke favorit di perangkat ini.':'Dihapus dari favorit.'):'Favorit diubah untuk sesi ini; penyimpanan browser tidak tersedia.');return;}
+ if(favorite){const id=favorite.dataset.favorite;const added=!favorites.includes(id);favorites=added?[...favorites,id]:favorites.filter(x=>x!==id);const persisted=storage.set('osp-favorites',favorites);render();document.querySelector(`[data-favorite="${id}"]`)?.focus({preventScroll:true});toast(persisted?(added?'Ditambahkan ke favorit di perangkat ini.':'Dihapus dari favorit.'):'Perubahan favorit hanya berlaku selama sesi ini karena penyimpanan peramban tidak tersedia.');return;}
  const opener=e.target.closest('[data-open]');if(!opener)return;
  const tool=tools.find(t=>t.id===opener.dataset.open);
  if(tool.links){
-  openDialog({label:'LINK PENTING · TRIDHARMA',title:tool.name,description:tool.description,note:tool.links.length+' tautan · dibuka di tab baru',iconName:tool.icon,links:tool.links});
+  openDialog({label:'TAUTAN PENTING · TRIDHARMA',title:tool.name,description:tool.description,note:tool.links.length+' tautan · dibuka di tab baru',iconName:tool.icon,links:tool.links});
  }else{
-  openDialog({label:'DALAM RENCANA · SEGERA HADIR',title:tool.name,description:tool.detail,note:'Masih disiapkan, ya.',iconName:tool.icon});
+  openDialog({label:'PENGEMBANGAN',title:tool.name,description:tool.detail,note:'Layanan ini masih dalam tahap persiapan.',iconName:tool.icon});
  }
 });
-document.querySelectorAll('[data-about]').forEach(button=>button.addEventListener('click',()=>openDialog({label:'TENTANG MYOSP',title:'Tentang myOSP',description:'myOSP adalah tempat kumpul tools dan informasi untuk dosen dan tendik D3 Otomasi Sistem Permesinan, Politeknik ATI Makassar.',note:'Nggak perlu login. Favorit tersimpan di browser perangkat ini.',iconName:'sun'})));
+document.querySelectorAll('[data-about]').forEach(button=>button.addEventListener('click',()=>openDialog({label:'TENTANG MYOSP',title:'Tentang myOSP',description:'myOSP menyediakan layanan administrasi, data jurusan, dan tautan tridharma bagi dosen dan tenaga kependidikan D3 Otomasi Sistem Permesinan, Politeknik ATI Makassar.',note:'Anda dapat menggunakan myOSP tanpa akun. Peramban menyimpan daftar favorit di perangkat ini.',iconName:'sun'})));
 document.querySelector('#close-dialog').addEventListener('click',()=>dialog.close());
 document.querySelector('#dialog-done').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
@@ -229,34 +239,6 @@ render();
 
 // SVG arrows stay legible even when the device lacks the Unicode glyph.
 document.querySelectorAll('span').forEach(el=>{if(el.textContent.trim()==='↗'){el.innerHTML=icon('arrow');}});
-
-// Keep the animated heading readable for assistive technology and reduced-motion users.
-(() => {
- const display=document.querySelector('[data-typewriter]');
- if(!display)return;
- const words=['Sat-Set','Aura Farming','Slay'];
- const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
- let index=0,letters=words[0].length,deleting=true,timer;
- function step(){
-  if(motion.matches||document.hidden)return;
-  const current=words[index];
-  if(deleting){
-   letters--;
-   display.textContent=current.slice(0,letters);
-   if(letters===0){index=(index+1)%words.length;deleting=false;timer=setTimeout(step,300);}
-   else timer=setTimeout(step,65);
-  }else{
-   letters++;
-   display.textContent=words[index].slice(0,letters);
-   if(letters===words[index].length){deleting=true;timer=setTimeout(step,2400);}
-   else timer=setTimeout(step,110);
-  }
- }
- function reset(){clearTimeout(timer);index=0;letters=words[0].length;deleting=true;display.textContent=words[0];if(!motion.matches&&!document.hidden)timer=setTimeout(step,2600);}
- if(motion.addEventListener)motion.addEventListener('change',reset);else motion.addListener(reset);
- document.addEventListener('visibilitychange',reset);
- reset();
-})();
 
 // Move the illustration slightly slower than the page during scrolling.
 (() => {
