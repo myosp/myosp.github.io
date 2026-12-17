@@ -240,6 +240,34 @@ render();
 // SVG arrows stay legible even when the device lacks the Unicode glyph.
 document.querySelectorAll('span').forEach(el=>{if(el.textContent.trim()==='↗'){el.innerHTML=icon('arrow');}});
 
+// Keep the animated heading readable for assistive technology and reduced-motion users.
+(() => {
+ const display=document.querySelector('[data-typewriter]');
+ if(!display)return;
+ const words=['Mudah','Cepat','Praktis'];
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let index=0,letters=words[0].length,deleting=true,timer;
+ function step(){
+  if(motion.matches||document.hidden)return;
+  const current=words[index];
+  if(deleting){
+   letters--;
+   display.textContent=current.slice(0,letters);
+   if(letters===0){index=(index+1)%words.length;deleting=false;timer=setTimeout(step,300);}
+   else timer=setTimeout(step,65);
+  }else{
+   letters++;
+   display.textContent=words[index].slice(0,letters);
+   if(letters===words[index].length){deleting=true;timer=setTimeout(step,2400);}
+   else timer=setTimeout(step,110);
+  }
+ }
+ function reset(){clearTimeout(timer);index=0;letters=words[0].length;deleting=true;display.textContent=words[0];if(!motion.matches&&!document.hidden)timer=setTimeout(step,2600);}
+ if(motion.addEventListener)motion.addEventListener('change',reset);else motion.addListener(reset);
+ document.addEventListener('visibilitychange',reset);
+ reset();
+})();
+
 // Move the illustration slightly slower than the page during scrolling.
 (() => {
  const illustration=document.querySelector('.home-illustration');
