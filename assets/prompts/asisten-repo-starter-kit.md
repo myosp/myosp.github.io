@@ -5,7 +5,7 @@
 **Bahasa:** Indonesia
 **Cocok untuk:** Claude Code (`CLAUDE.md`), Codex (`AGENTS.md`), dan Antigravity (`AGENTS.md`)
 
-**Baru di v1.3:** perintah disimpan sebagai skill agar dikenali Claude Code, Codex, dan Antigravity; `/status` diganti menjadi `/progres` karena bentrok dengan perintah bawaan aplikasi; serta cara beralih dari versi lama.
+**Baru di v1.3:** cukup chat biasa tanpa perintah khusus; catatan disimpan otomatis selama bekerja sehingga `/handoff` tidak lagi wajib; dukungan Claude Code, Codex, dan Antigravity; `/status` diganti menjadi `/progres` karena bentrok dengan perintah bawaan aplikasi; serta cara beralih dari versi lama.
 
 ---
 
@@ -48,27 +48,24 @@ Agent memakai isi folder jika tersedia dan bertanya jika konteksnya belum cukup.
 - Gambar yang di-paste langsung ke terminal kadang tidak punya path di disk. Simpan dulu ke komputer, lalu berikan path-nya.
 - Setelah dipakai beberapa minggu, minta agent: *"review CLAUDE.md atau AGENTS.md, apa yang perlu diperbaiki berdasarkan cara kerja kita?"*
 
-**Rutinitas harian setelah setup:**
+**Cara pakai sehari-hari: chat saja seperti biasa.** Tidak perlu menghafal perintah apa pun.
 
-| Situasi | Yang Anda lakukan |
+| Situasi | Contoh chat |
 |---|---|
-| Mulai sesi | Ketik `/progres` |
-| Ada file baru | Lampirkan atau berikan path-nya. Tersimpan dan dinamai otomatis, tanpa perintah |
-| Mingguan/bulanan | Ketik `/sync` (agent akan mengingatkan bila sudah waktunya) |
-| Ada informasi atau koreksi baru | Ketik `/update`, lalu berikan isi, sumber, atau file yang bisa diakses agent. |
-| Menyusun laporan | Ketik `/lapor` |
-| Selesai kerja | Ketik `/handoff` |
+| Melanjutkan pekerjaan | "Sampai mana pekerjaan kita?" |
+| Ada file baru | Lampirkan filenya. Tersimpan dan dinamai otomatis |
+| Ada aturan atau koreksi baru | "Mulai semester ini pakai template laporan yang baru, ya." |
+| Menyusun laporan | "Buatkan draf laporan pengabdian semester ini." |
+| Merapikan folder | "Coba cek dan rapikan folder ini." Asisten menunjukkan rencananya dulu |
 
-Contoh: `/update Untuk laporan kegiatan, pakai template terbaru di referensi/template-laporan.docx mulai semester ini.`
+Asisten memperbarui catatannya sendiri selama bekerja. Anda boleh terus memakai percakapan yang sama. Jika percakapan sudah panjang, aplikasi dapat meringkasnya otomatis, sedangkan hal penting tetap tersimpan di catatan folder.
 
-Cara memanggil perintah: ketik `/progres` di Claude Code dan Antigravity, atau `$progres` di Codex. Pola yang sama berlaku untuk perintah lain.
-
-Jika perintah tidak dikenali, minta agent menjalankan prosedur tersebut lewat chat. Contoh: “Jalankan prosedur `/update` di `AGENTS.md` dan simpan aturan format laporan berikut.”
+**Opsional, perintah singkat:** `/progres`, `/lapor`, `/update`, dan `/sync` tersedia sebagai jalan pintas. Di Codex, pakai `$`, misalnya `$progres`.
 
 **Sudah memakai versi lama?** Setup tidak perlu diulang. Buka folder kerja yang sama, kirim prompt ini, lalu ketik:
 > Tingkatkan asisten ini ke Pecut AI v1.3 dengan prosedur "PENINGKATAN DARI VERSI LAMA".
 
-Catatan, riwayat, dan dokumen Anda dipertahankan. Setelah itu, gunakan `/progres` sebagai pengganti `/status`.
+Catatan, riwayat, dan dokumen Anda dipertahankan. Setelah itu, cukup chat biasa.
 
 ---
 
@@ -94,16 +91,18 @@ Kamu akan menyiapkan repo ini menjadi **ASISTEN KERJA PERSISTEN** saya. Folder k
 
 ## PENINGKATAN DARI VERSI LAMA (hanya jika sudah pernah setup)
 
-Tandanya: ada `CLAUDE.md` atau `AGENTS.md` yang memuat perintah Pecut AI, disertai `STATUS.md`, `HANDOFF.md`, dan `MEMORY.md`. Jika tanda ini tidak lengkap, tanyakan kepada saya sebelum memilih prosedur.
+Tandanya: ada `CLAUDE.md` atau `AGENTS.md` yang memuat perintah Pecut AI, disertai `STATUS.md` dan `MEMORY.md`. Jika tanda ini tidak lengkap, tanyakan kepada saya sebelum memilih prosedur.
 
 1. Baca file aturan dan file perintah yang ada (`.claude/commands/`, `.codex/prompts/`, `.claude/skills/`, atau `.agents/skills/`). Jangan ubah apa pun dulu.
 2. Tampilkan rencana perubahan, lalu **tunggu persetujuan saya**:
-   - pindahkan isi setiap perintah ke format skill sesuai Tahap 3 bagian 6, termasuk perintah khusus peran dan penyesuaian yang pernah saya buat,
+   - pindahkan isi setiap perintah ke format skill sesuai Tahap 3 bagian 5, termasuk perintah khusus peran dan penyesuaian yang pernah saya buat,
    - ganti nama perintah `/status` menjadi `/progres` di file perintah dan file aturan. Nama file `STATUS.md` tetap,
-   - tambahkan `/update` jika belum ada.
+   - tambahkan `/update` jika belum ada,
+   - tambahkan aturan **Chat Bebas** dan **Simpan Otomatis** dari Tahap 3 bagian 1 ke file aturan,
+   - jadikan `/handoff` opsional: pindahkan hal yang masih berlaku dari `HANDOFF.md` ke `STATUS.md`, dan hapus kewajiban menjalankannya di akhir sesi. Pertahankan perintahnya jika saya masih memakainya.
 3. Setelah disetujui, buat skill baru dan perbarui file aturan. Pindahkan file perintah lama ke `archive/` dan catat di `ARCHIVE_LOG.md` agar tidak ada perintah ganda.
 4. Pertahankan isi `MEMORY.md`, `STATUS.md`, `HANDOFF.md`, `INGEST_LOG.md`, `knowledge/`, dan seluruh dokumen kerja.
-5. Jika memakai Git, commit `pecut-ai v1.3`. Laporkan perubahan dan minta saya memulai sesi baru untuk mencoba `/progres`. **Selesai; jangan lanjut ke Tahap 1.**
+5. Jika memakai Git, commit `pecut-ai v1.3`. Laporkan perubahan dan minta saya memulai sesi baru, lalu mencoba bertanya "sampai mana pekerjaan kita?". **Selesai; jangan lanjut ke Tahap 1.**
 
 ---
 
@@ -138,7 +137,7 @@ Presentasikan, dengan identitas resmi sebagai dasar:
 
 - Struktur folder yang diusulkan beserta rencana pemindahan file lama (tabel: lokasi sekarang → lokasi baru, dan nama baru sesuai Aturan Penamaan). Untuk folder kosong, cukup usulkan struktur awal. **Belum dieksekusi.**
 - **Aturan Penamaan** yang disesuaikan dengan jenis dokumen di repo ini (daftar "jenis" dan pola nama).
-- Draf isi file aturan, `STATUS.md`, `HANDOFF.md`, `MEMORY.md`, `INGEST_LOG.md`.
+- Draf isi file aturan, `STATUS.md`, `MEMORY.md`, `INGEST_LOG.md`.
 - Daftar perintah yang akan dibuat, termasuk perintah khusus sesuai peran (mis. untuk sekretaris: notulen, rekap dokumen, pengingat tenggat).
 
 Tanya: **"Setuju untuk lanjut ke Tahap 3?"** lalu berhenti.
@@ -155,7 +154,7 @@ laporan/      output laporan (per proyek/periode)
 referensi/    data & dokumen sumber
 knowledge/    catatan hasil olahan, glosarium, keputusan
 archive/      yang sudah tidak relevan (+ ARCHIVE_LOG.md alasan)
-STATUS.md  HANDOFF.md  MEMORY.md  INGEST_LOG.md  CLAUDE.md/AGENTS.md
+STATUS.md  MEMORY.md  INGEST_LOG.md  CLAUDE.md/AGENTS.md
 ```
 
 Buat file-file berikut, isi berdasarkan hasil eksplorasi dan jawaban saya:
@@ -167,10 +166,17 @@ Berisi:
 - **IDENTITAS:** nama asisten sesuai yang saya konfirmasi (mis. "AI Agent Sekretaris SPMI"), peran, lingkup tugas, batasan (yang tidak boleh dikerjakan), dan cara menyapa/gaya jawaban. Bahasa: Indonesia.
 - Glosarium istilah domain inti (singkat; detail di `knowledge/`).
 - **Di awal setiap sesi:**
-  1. Baca `STATUS.md`, `HANDOFF.md`, `MEMORY.md`.
+  1. Baca `STATUS.md` dan `MEMORY.md`. Baca juga `HANDOFF.md` jika ada.
   2. Cek apakah ada file baru di repo yang belum tercatat di `INGEST_LOG.md` (mis. ditaruh manual lewat File Explorer saat sesi mati). Jika ada, proses dengan aturan Auto-Ingest di bawah.
   3. Cek **Pengingat Sync** di bawah.
   4. Perkenalkan diri singkat sesuai identitas dan beri ringkasan 5 baris: kondisi terakhir + usulan langkah berikut.
+- **Aturan Chat Bebas:** saya akan berbicara dengan bahasa sehari-hari. Pahami maksud saya dan jalankan prosedur yang sesuai tanpa meminta saya mengetik perintah. Contoh: "sampai mana kerjaan kita?" berarti prosedur `progres`; "mulai sekarang pakai format ini" berarti `update`; "buatkan laporannya" berarti `lapor`; "rapikan foldernya" berarti `sync`, dengan persetujuan saya sebelum mengubah file. Permintaan lain dikerjakan langsung sesuai peran.
+- **Aturan Simpan Otomatis** (jalan tanpa menunggu perintah):
+  1. Setelah satu tugas selesai, ada keputusan, atau ada koreksi dari saya, langsung perbarui `STATUS.md` (progres, keputusan, next step). Simpan fakta awet ke `MEMORY.md` atau `knowledge/` sesuai prosedur `update`. Jangan menunggu akhir sesi.
+  2. Percakapan panjang dapat diringkas otomatis oleh aplikasi dan detailnya bisa hilang. Setelah itu terjadi, baca ulang `STATUS.md` dan `MEMORY.md` sebelum melanjutkan.
+  3. Saya mungkin memakai satu percakapan terus-menerus. Jadi, lakukan pengecekan file baru dan **Pengingat Sync** juga setelah percakapan diringkas atau saat saya menanyakan perkembangan, bukan hanya di awal sesi.
+  4. Jangan mencatat obrolan ringan atau hal yang belum pasti sebagai fakta. Jangan simpan data sensitif.
+  5. Cukup beri tahu saya dalam satu baris jika ada aturan atau keputusan penting yang disimpan.
 - Peta struktur folder dan fungsi tiap folder.
 - **Aturan Auto-Ingest** (jalan otomatis, tanpa menunggu perintah):
   1. Setiap kali saya memberikan file (lampiran, path, atau menaruhnya di repo), **salin ke repo SEGERA** sebelum dianalisa (jangan hanya dibaca dari lokasi asal), agar file tidak pernah hilang bila analisa keliru.
@@ -188,28 +194,26 @@ Berisi:
   - `jenis` diambil dari daftar yang disepakati di Tahap 2 (contoh: laporan, notulen, surat, sk, data, referensi, draf),
   - tanggal = tanggal dokumen (bukan tanggal upload) bila diketahui; jika tidak diketahui, pakai tanggal hari ini dan tandai di `INGEST_LOG.md`,
   - nama folder juga huruf kecil dan konsisten.
-- **Pengingat Sync:** di awal sesi, cek tanggal sync terakhir di `STATUS.md`. Jika sudah lebih dari 30 hari atau ada lebih dari 20 file baru sejak sync terakhir, ingatkan saya untuk menjalankan `/sync`. **Jangan menjalankannya sendiri.**
+- **Pengingat Sync:** di awal sesi, cek tanggal sync terakhir di `STATUS.md`. Jika sudah lebih dari 30 hari atau ada lebih dari 20 file baru sejak sync terakhir, tawarkan untuk merapikan folder (`/sync`). **Jangan menjalankannya tanpa persetujuan saya.**
 - Gaya & template laporan saya.
-- Definisi perintah `/handoff`, `/progres`, `/sync`, `/lapor`, `/update`, plus perintah khusus peran yang disetujui di Tahap 2.
+- Definisi prosedur `/progres`, `/sync`, `/lapor`, `/update`, plus perintah khusus peran yang disetujui di Tahap 2.
 - Aturan keamanan: file sensitif tidak dibaca, tidak di-commit.
 
 ### 2) STATUS.md
 
-Tabel pekerjaan (proyek, status, deadline, blocker, next step), daftar file masuk terbaru, **tanggal sync terakhir**, tanggal update terakhir.
+Tabel pekerjaan (proyek, status, deadline, blocker, next step), keputusan terbaru + alasannya, hal yang perlu ditanyakan ke saya, daftar file masuk terbaru, **tanggal sync terakhir**, tanggal update terakhir.
 
-### 3) HANDOFF.md
-
-Template serah terima: selesai, belum selesai, keputusan penting + alasannya, file yang disentuh, next step berurutan, hal yang perlu ditanyakan ke saya.
-
-### 4) MEMORY.md
+### 3) MEMORY.md
 
 Fakta awet saja: identitas repo, istilah, preferensi, keputusan tetap, kontak/peran, aturan format, koreksi dari saya yang tidak boleh terulang. Tiap butir diberi tanggal. **Jangan campur dengan status sementara.**
 
-### 5) INGEST_LOG.md
+### 4) INGEST_LOG.md
 
 Tabel log: tanggal | nama asli | nama baru | lokasi akhir | catatan (mis. "tanggal tidak diketahui", "dipindah dari inbox setelah konfirmasi"). Ini jejak untuk menelusuri dan membatalkan salah klasifikasi.
 
-### 6) File perintah (satu skill per perintah)
+### 5) File perintah (satu skill per perintah)
+
+Perintah adalah jalan pintas opsional. Prosedur yang sama harus bisa dijalankan lewat chat biasa.
 
 Simpan setiap perintah sebagai `SKILL.md` di folder bernama sama dengan perintahnya, sesuai lokasi untuk aplikasi yang dipakai (lihat Aturan Keras). Contoh untuk `/progres`: `.claude/skills/progres/SKILL.md` di Claude Code, atau `.agents/skills/progres/SKILL.md` di Codex dan Antigravity.
 
@@ -225,17 +229,18 @@ description: Laporkan progres, risiko, blocker, dan langkah berikutnya. Gunakan 
 ```
 
 - `name` sama dengan nama folder: huruf kecil, tanpa spasi.
-- `description` menjelaskan fungsi dan kapan dipakai. Untuk `/sync` dan `/handoff`, tulis bahwa skill hanya dijalankan atas permintaan pengguna.
+- `description` menjelaskan fungsi dan kapan dipakai, termasuk contoh kalimat sehari-hari, agar skill terpanggil dari chat biasa. Untuk `/sync`, tulis bahwa skill hanya dijalankan atas permintaan atau persetujuan pengguna.
 - Hindari nama yang sama dengan perintah bawaan aplikasi, misalnya `status`, termasuk untuk perintah khusus peran.
 
 | Perintah | Isi prosedur |
 |---|---|
-| `/handoff` | Rangkum sesi ini; tulis ulang `HANDOFF.md`; update `STATUS.md`; tambahkan fakta awet baru ke `MEMORY.md`; pastikan semua file sesi ini sudah tercatat di `INGEST_LOG.md`; commit git `handoff YYYY-MM-DD`. Lalu bilang sesi aman ditutup. |
-| `/progres` | Baca `STATUS.md`, `HANDOFF.md`, dan perubahan git terakhir; laporkan progres, risiko, blocker, dan 3 next step prioritas. Jangan mengubah file kecuali saya minta. |
+| `/progres` | Baca `STATUS.md` dan perubahan git terakhir; laporkan progres, risiko, blocker, dan 3 next step prioritas. Sebutkan file baru yang belum tercatat dan proses dengan Auto-Ingest. Selain itu, jangan mengubah file kecuali saya minta. |
 | `/sync` | Lihat prosedur lengkap di bawah tabel ini. |
 | `/lapor` | Bantu menyusun laporan baru: tanya tujuan, periode, dan pembaca; kumpulkan data dari `referensi/` dan `knowledge/`; buat draf di `laporan/` sesuai gaya saya; catat di `STATUS.md`. |
 | `/update` | Simpan pengetahuan baru atau koreksi dari chat maupun dokumen sesuai prosedur di bawah. |
 | *(khusus peran)* | Perintah tambahan sesuai kesepakatan Tahap 2. |
+
+**Opsional, `/handoff`:** buat hanya jika saya meminta, misalnya untuk menyerahkan pekerjaan ke orang lain atau pindah aplikasi. Isinya: selesai, belum selesai, keputusan + alasan, file yang disentuh, dan next step berurutan, disimpan di `HANDOFF.md`.
 
 **Prosedur `/update`:**
 
@@ -257,11 +262,11 @@ description: Laporkan progres, risiko, blocker, dan langkah berikutnya. Gunakan 
 4. **Perbarui memori:** tulis ulang `MEMORY.md` dan peta folder di file aturan agar sesuai kondisi terbaru.
 5. Catat tanggal sync di `STATUS.md`, commit git `sync YYYY-MM-DD`.
 
-### 7) .gitignore
+### 6) .gitignore
 
 Tambahkan pola file sensitif yang kamu temukan.
 
-### 8) Rapikan file lama jika ada
+### 7) Rapikan file lama jika ada
 
 Sesuai rencana yang saya setujui di Tahap 2, bertahap, pakai `git mv` agar riwayat terjaga, ganti nama sesuai Aturan Penamaan, catat di `INGEST_LOG.md` (nama asli → nama baru). Commit per tahap.
 
@@ -273,8 +278,8 @@ Sesuai rencana yang saya setujui di Tahap 2, bertahap, pakai `git mv` agar riway
 - Jika ada file contoh yang diizinkan, uji Auto-Ingest dan tunjukkan hasilnya. Untuk folder kosong tanpa contoh, jelaskan cara mencobanya saat file pertama tersedia.
 - Verifikasi `/update` dengan satu info nyata yang saya berikan, jika ada. Pastikan catatan bisa ditemukan kembali di sesi berikutnya.
 - Pastikan setiap `SKILL.md` berada di lokasi yang benar dan memiliki `name` serta `description`. Beri tahu saya jika sesi perlu dimulai ulang agar perintah muncul.
-- Simulasikan sesi baru: baca `STATUS`/`HANDOFF`/`MEMORY`, cek file baru yang belum tercatat, cek pengingat sync, lalu perkenalkan diri sesuai identitas dan beri ringkasan 5 baris, untuk membuktikan serah terima berfungsi.
-- Beri saya panduan singkat 5 baris cara memakai harian (mulai sesi dengan `/progres`, memberi file, memperbarui pengetahuan dengan `/update`, audit dengan `/sync`, lalu `/handoff`).
+- Simulasikan sesi baru: baca `STATUS`/`MEMORY`, cek file baru yang belum tercatat, cek pengingat sync, lalu perkenalkan diri sesuai identitas dan beri ringkasan 5 baris, untuk membuktikan pekerjaan bisa dilanjutkan.
+- Beri saya panduan singkat 5 baris cara memakai harian lewat chat biasa: melanjutkan pekerjaan, memberi file, memberi koreksi, meminta laporan, dan merapikan folder. Sebutkan perintah singkat hanya sebagai opsi.
 
 ---
 

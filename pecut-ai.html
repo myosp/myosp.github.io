@@ -8,7 +8,7 @@
   <title>Pecut AI — myOSP</title>
   <link rel="icon" href="assets/myosp-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="prompt-repo.css?v=6">
+  <link rel="stylesheet" href="prompt-repo.css?v=7">
   <script src="prompt-repo.js?v=1.3" defer></script>
   <script src="header.js" defer></script>
 </head>
@@ -62,7 +62,7 @@
         <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5h7l2 3h9v12H3z"/><path d="M12 11v6m-3-3 3 3 3-3"/></svg></span><h3>Pengelolaan berkas</h3><p>Beri nama dan simpan berkas baru sesuai isinya.</p></article>
         <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8zM14 3v5h5M9 12h6M9 16h6"/></svg></span><h3>Penyusunan laporan</h3><p>Susun draf laporan, notulen, atau rekap dari dokumen kerja.</p></article>
         <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><h3>Status sesi</h3><p>Tinjau kemajuan, kendala, dan langkah berikutnya.</p></article>
-        <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v14H3zM7 9h3M7 13h3m5-1h6m-3-3 3 3-3 3"/></svg></span><h3>Serah terima</h3><p>Catat keputusan dan tugas yang perlu dilanjutkan.</p></article>
+        <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v14H3zM7 9h3M7 13h3m5-1h6m-3-3 3 3-3 3"/></svg></span><h3>Simpan otomatis</h3><p>Catat keputusan dan tugas lanjutan selama bekerja, tanpa diminta.</p></article>
         <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8 8 0 0 0-14-3L3 9m0-5v5h5m-4 6a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg></span><h3>Sinkronisasi</h3><p>Periksa berkas baru, duplikat, dan catatan yang perlu diperbarui.</p></article>
     </section>
     <section class="setup-section" aria-labelledby="setup-title">
@@ -74,17 +74,19 @@
       </ol>
     </section>
     <section class="daily-section" aria-labelledby="daily-title">
-      <h2 id="daily-title">Perintah untuk pekerjaan sehari-hari</h2>
+      <h2 id="daily-title">Cara pakai: chat saja seperti biasa</h2>
+      <p class="daily-intro">Tidak perlu menghafal perintah. Bicaralah seperti kepada rekan kerja, misalnya:</p>
       <dl class="command-list">
-        <div><dt><code>/progres</code></dt><dd>Lihat perkembangan terakhir saat memulai sesi.</dd></div>
-        <div><dt><code>/lapor</code></dt><dd>Susun draf laporan.</dd></div>
-        <div><dt><code>/update</code></dt><dd>Tambahkan referensi atau koreksi.</dd></div>
-        <div><dt><code>/sync</code></dt><dd>Periksa perubahan dan usulan penataan berkas.</dd></div>
-        <div><dt><code>/handoff</code></dt><dd>Catat hasil dan tindak lanjut sebelum mengakhiri sesi.</dd></div>
+        <div><dt>Melanjutkan</dt><dd>“Sampai mana pekerjaan kita?”</dd></div>
+        <div><dt>Membuat laporan</dt><dd>“Buatkan draf laporan pengabdian semester ini.”</dd></div>
+        <div><dt>Memberi koreksi</dt><dd>“Mulai sekarang pakai template yang baru, ya.”</dd></div>
+        <div><dt>Menambah berkas</dt><dd>“Ini SK terbaru, tolong disimpan.”</dd></div>
+        <div><dt>Merapikan</dt><dd>“Coba cek dan rapikan folder ini.”</dd></div>
       </dl>
-      <details class="guide-detail"><summary>Cara memperbarui pengetahuan asisten</summary><div class="detail-body"><p>Ketik <code>/update</code> disertai arahan, koreksi, atau dokumen baru. Misalnya, <q>/update Mulai semester ini, gunakan format laporan terbaru di folder referensi.</q></p><p>Asisten mencatat sumber dan tanggal pembaruan untuk sesi berikutnya.</p></div></details>
-      <details class="guide-detail"><summary>Cara memeriksa berkas yang ditambahkan secara manual</summary><div class="detail-body"><p>Saat Anda mengirim berkas melalui percakapan, fitur <strong>Auto-Ingest</strong> membantu asisten meninjau isi, memberi nama, dan menyimpan salinannya di folder yang sesuai.</p><p>Asisten memeriksa berkas yang Anda tambahkan langsung ke folder pada <strong>awal sesi berikutnya</strong>. Jika sesi masih aktif, beri tahu asisten lokasi berkas tersebut.</p><p>Gunakan <code>/sync</code> untuk memeriksa seluruh folder. Asisten menunggu persetujuan Anda sebelum mengubah berkas dan hanya bekerja selama sesi aktif.</p></div></details>
-      <details class="guide-detail"><summary>Aplikasi yang didukung dan contoh perintah</summary><div class="detail-body"><p>Prompt ini dirancang untuk <strong>Claude Code</strong>, <strong>Codex</strong>, dan <strong>Antigravity</strong>.</p><p>Di Claude Code dan Antigravity, ketik <code>/progres</code>. Di Codex, ketik <code>$progres</code>. Pola yang sama berlaku untuk perintah lain.</p><p>Jika perintah tidak dikenali, ketik <q>Jalankan prosedur progres di AGENTS.md</q>. Untuk Claude Code, gunakan CLAUDE.md sebagai acuan.</p><p>Untuk membuat laporan, sebutkan periode dan format yang Anda perlukan. Misalnya, <q>Susun laporan pengabdian semester ini berdasarkan dokumen di folder kerja dan format dari jurusan.</q> Periksa draf sebelum digunakan.</p></div></details>
+      <details class="guide-detail"><summary>Apakah harus membuat percakapan baru atau menutup sesi?</summary><div class="detail-body"><p>Tidak. Anda boleh terus memakai percakapan yang sama. Jika sudah panjang, aplikasi AI dapat meringkasnya otomatis.</p><p>Ringkasan bisa melewatkan detail. Karena itu, asisten menyimpan keputusan, koreksi, dan perkembangan pekerjaan ke catatan di folder selama bekerja.</p></div></details>
+      <details class="guide-detail"><summary>Cara memperbarui pengetahuan asisten</summary><div class="detail-body"><p>Sampaikan saja lewat chat, atau lampirkan dokumennya. Misalnya, <q>Mulai semester ini, gunakan format laporan terbaru di folder referensi.</q></p><p>Asisten mencatat sumber dan tanggalnya untuk dipakai seterusnya.</p></div></details>
+      <details class="guide-detail"><summary>Cara memeriksa berkas yang ditambahkan secara manual</summary><div class="detail-body"><p>Saat Anda mengirim berkas melalui percakapan, fitur <strong>Auto-Ingest</strong> membantu asisten meninjau isi, memberi nama, dan menyimpan salinannya di folder yang sesuai.</p><p>Asisten memeriksa berkas yang Anda tambahkan langsung ke folder saat sesi baru dimulai atau saat Anda menanyakan perkembangan. Anda juga bisa langsung bilang, <q>Ada berkas baru di folder, tolong dicek.</q></p><p>Untuk memeriksa seluruh folder, minta <q>Coba cek dan rapikan folder ini.</q> Asisten menunggu persetujuan Anda sebelum mengubah berkas dan hanya bekerja selama sesi aktif.</p></div></details>
+      <details class="guide-detail"><summary>Aplikasi yang didukung dan perintah singkat</summary><div class="detail-body"><p>Prompt ini dirancang untuk <strong>Claude Code</strong>, <strong>Codex</strong>, dan <strong>Antigravity</strong>.</p><p>Jika suka jalan pintas, tersedia <code>/progres</code>, <code>/lapor</code>, <code>/update</code>, dan <code>/sync</code>. Di Codex, ganti garis miring dengan <code>$</code>, misalnya <code>$progres</code>. Perintah ini opsional.</p><p>Untuk membuat laporan, sebutkan periode dan format yang Anda perlukan. Misalnya, <q>Susun laporan pengabdian semester ini berdasarkan dokumen di folder kerja dan format dari jurusan.</q> Periksa draf sebelum digunakan.</p></div></details>
       <details class="guide-detail"><summary>Cara beralih dari versi lama</summary><div class="detail-body"><p>Buka folder kerja yang sama, kirim prompt terbaru, lalu ketik <q>Tingkatkan asisten ini ke Pecut AI v1.3.</q> Tinjau rencananya sebelum menyetujui. Catatan dan dokumen Anda dipertahankan.</p><p>Sejak v1.3, <code>/status</code> diganti menjadi <code>/progres</code> karena nama lama bentrok dengan perintah bawaan aplikasi.</p></div></details>
     </section>
     <section class="prompt-content" aria-labelledby="content-title" aria-busy="true" id="prompt-content">
