@@ -11,9 +11,20 @@
 
 ## Untuk Manusia: Cara Pakai (baca dulu, 1 menit)
 
-File ini adalah **bootstrap prompt**: dijalankan sekali di awal untuk mengubah sebuah repo/folder kerja menjadi **asisten kerja persisten**. Asisten ini mengingat konteks dari sesi ke sesi lewat file-file di repo (bukan karena modelnya belajar), sehingga makin lama repo makin "pintar" dan tetap rapi.
+Prompt ini menanamkan semacam **"otak" asisten** di folder kerja Anda. Otak itu berupa catatan tentang tugas, keputusan, dan kebiasaan kerja Anda. AI membacanya setiap kali mulai, jadi Anda tidak perlu menjelaskan semuanya dari awal.
 
-Contoh peran hasil setup: Asisten Penelitian Dosen, Asisten Pengabdian Dosen, Asisten SKP PNS, AI Agent Sekretaris Unit/SPMI, dan sebagainya. Prompt-nya sama, identitasnya ditentukan saat setup.
+Ibarat staf baru, asisten makin paham setelah Anda beri dokumen, contoh, dan koreksi. Ia makin pintar karena catatannya bertambah, bukan karena model AI-nya belajar sendiri.
+
+**Satu folder, satu asisten.** Buat folder terpisah untuk setiap jenis pekerjaan, lalu jalankan prompt ini sekali di masing-masing folder. Setiap asisten berdiri sendiri. Contoh:
+
+| Folder | Asisten | Contoh tugas |
+|---|---|---|
+| `SKP-2027` | Asisten SKP | Mengumpulkan bukti kinerja dan menyusun draf realisasi |
+| `BKD` | Asisten BKD | Merapikan bukti tridarma per semester dan membuat rekap |
+| `Penelitian` | Asisten Penelitian | Meringkas referensi, membantu draf proposal atau artikel |
+| `Pengabdian` | Asisten Pengabdian | Mengelola dokumen kegiatan dan menyusun laporan |
+| `Pengajaran` | Asisten Pengajaran | Menyusun RPS, materi, soal, dan rubrik |
+| `Administrasi` | Asisten Administrasi | Menyusun notulen dan merapikan arsip surat |
 
 **Langkah:**
 
