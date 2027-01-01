@@ -8,8 +8,8 @@
   <title>Pecut AI — myOSP</title>
   <link rel="icon" href="assets/myosp-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="prompt-repo.css?v=4">
-  <script src="prompt-repo.js?v=layanan-osp" defer></script>
+  <link rel="stylesheet" href="prompt-repo.css?v=5">
+  <script src="prompt-repo.js?v=1.3" defer></script>
   <script src="header.js" defer></script>
 </head>
 <body>
@@ -51,7 +51,7 @@
     <section class="daily-section" aria-labelledby="daily-title">
       <h2 id="daily-title">Perintah untuk pekerjaan sehari-hari</h2>
       <dl class="command-list">
-        <div><dt><code>/status</code></dt><dd>Lihat perkembangan terakhir saat memulai sesi.</dd></div>
+        <div><dt><code>/progres</code></dt><dd>Lihat perkembangan terakhir saat memulai sesi.</dd></div>
         <div><dt><code>/lapor</code></dt><dd>Susun draf laporan.</dd></div>
         <div><dt><code>/update</code></dt><dd>Tambahkan referensi atau koreksi.</dd></div>
         <div><dt><code>/sync</code></dt><dd>Periksa perubahan dan usulan penataan berkas.</dd></div>
@@ -59,10 +59,11 @@
       </dl>
       <details class="guide-detail"><summary>Cara memperbarui pengetahuan asisten</summary><div class="detail-body"><p>Ketik <code>/update</code> disertai arahan, koreksi, atau dokumen baru. Misalnya, <q>/update Mulai semester ini, gunakan format laporan terbaru di folder referensi.</q></p><p>Asisten mencatat sumber dan tanggal pembaruan untuk sesi berikutnya.</p></div></details>
       <details class="guide-detail"><summary>Cara memeriksa berkas yang ditambahkan secara manual</summary><div class="detail-body"><p>Saat Anda mengirim berkas melalui percakapan, fitur <strong>Auto-Ingest</strong> membantu asisten meninjau isi, memberi nama, dan menyimpan salinannya di folder yang sesuai.</p><p>Asisten memeriksa berkas yang Anda tambahkan langsung ke folder pada <strong>awal sesi berikutnya</strong>. Jika sesi masih aktif, beri tahu asisten lokasi berkas tersebut.</p><p>Gunakan <code>/sync</code> untuk memeriksa seluruh folder. Asisten menunggu persetujuan Anda sebelum mengubah berkas dan hanya bekerja selama sesi aktif.</p></div></details>
-      <details class="guide-detail"><summary>Aplikasi yang didukung dan contoh perintah</summary><div class="detail-body"><p>Prompt ini dirancang untuk <strong>Claude Code</strong> dan <strong>Codex</strong>. Untuk Antigravity, sesuaikan berkas aturan dan cara menjalankan agen.</p><p>Jika aplikasi tidak mengenali perintah singkat, ketik <q>Jalankan prosedur /status di AGENTS.md</q> di Codex. Untuk Claude Code, gunakan <code>CLAUDE.md</code> sebagai acuan.</p><p>Untuk membuat laporan, sebutkan periode dan format yang Anda perlukan. Misalnya, <q>Susun laporan pengabdian semester ini berdasarkan dokumen di folder kerja dan format dari jurusan.</q> Periksa draf sebelum digunakan.</p></div></details>
+      <details class="guide-detail"><summary>Aplikasi yang didukung dan contoh perintah</summary><div class="detail-body"><p>Prompt ini dirancang untuk <strong>Claude Code</strong>, <strong>Codex</strong>, dan <strong>Antigravity</strong>.</p><p>Di Claude Code dan Antigravity, ketik <code>/progres</code>. Di Codex, ketik <code>$progres</code>. Pola yang sama berlaku untuk perintah lain.</p><p>Jika perintah tidak dikenali, ketik <q>Jalankan prosedur progres di AGENTS.md</q>. Untuk Claude Code, gunakan CLAUDE.md sebagai acuan.</p><p>Untuk membuat laporan, sebutkan periode dan format yang Anda perlukan. Misalnya, <q>Susun laporan pengabdian semester ini berdasarkan dokumen di folder kerja dan format dari jurusan.</q> Periksa draf sebelum digunakan.</p></div></details>
+      <details class="guide-detail"><summary>Cara beralih dari versi lama</summary><div class="detail-body"><p>Buka folder kerja yang sama, kirim prompt terbaru, lalu ketik <q>Tingkatkan asisten ini ke Pecut AI v1.3.</q> Tinjau rencananya sebelum menyetujui. Catatan dan dokumen Anda dipertahankan.</p><p>Sejak v1.3, <code>/status</code> diganti menjadi <code>/progres</code> karena nama lama bentrok dengan perintah bawaan aplikasi.</p></div></details>
     </section>
     <section class="prompt-content" aria-labelledby="content-title" aria-busy="true" id="prompt-content">
-      <div class="prompt-actions"><div><p class="prompt-eyebrow">MARKDOWN</p><h2 id="content-title">Prompt Pecut AI</h2><p>Salin atau unduh prompt lengkap dalam format Markdown.</p></div><button class="primary-button" id="copy-prompt" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8zM14 3v5h5M9 12h6M9 16h6"/></svg><span>Salin prompt</span></button></div>
+      <div class="prompt-actions"><div><p class="prompt-eyebrow">MARKDOWN</p><h2 id="content-title">Prompt Pecut AI</h2><p>Salin atau unduh prompt lengkap dalam format Markdown.</p><p id="prompt-version" hidden></p></div><button class="primary-button" id="copy-prompt" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8zM14 3v5h5M9 12h6M9 16h6"/></svg><span>Salin prompt</span></button></div>
       <p id="prompt-status" role="status" aria-live="polite">Memuat prompt…</p>
       <div class="prompt-error" id="prompt-error" role="alert" hidden><p>Prompt belum dapat dimuat.</p><button class="text-button" id="retry-prompt" type="button">Muat ulang prompt</button></div>
       <details class="prompt-preview" id="prompt-preview"><summary>Lihat isi prompt (Markdown)</summary><label class="sr-only" for="prompt-text">Isi prompt dalam Markdown asli</label><textarea id="prompt-text" readonly spellcheck="false" rows="16" aria-describedby="prompt-status"></textarea></details>

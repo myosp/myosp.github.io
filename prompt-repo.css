@@ -32,7 +32,7 @@
 .prompt-content{border:1px solid #dfd0bf;background:#f5eee4;border-radius:12px;padding:25px;margin-top:30px}
 .prompt-actions{display:flex;align-items:center;justify-content:space-between;gap:22px}
 .prompt-actions .prompt-eyebrow{margin-bottom:8px}
-.prompt-actions p:last-child{font-size:13px;color:var(--muted);margin:9px 0 0}
+.prompt-actions p:not(.prompt-eyebrow){font-size:13px;color:var(--muted);margin:9px 0 0}
 .prompt-actions button{flex:none;gap:10px;background:var(--accent);border-color:var(--accent);font-size:14px;min-width:155px;justify-content:center}
 .prompt-actions button:disabled{opacity:.55}
 .prompt-actions button svg{width:18px;height:18px}

@@ -1,10 +1,11 @@
 # Pecut AI
 
-**Versi:** 1.2
+**Versi:** 1.3
+**Diperbarui:** 1 Januari 2027
 **Bahasa:** Indonesia
-**Cocok untuk:** Claude Code (`CLAUDE.md`) dan Codex (`AGENTS.md`)
+**Cocok untuk:** Claude Code (`CLAUDE.md`), Codex (`AGENTS.md`), dan Antigravity (`AGENTS.md`)
 
-**Baru di v1.2:** setup untuk folder kosong maupun folder berisi pekerjaan lama, serta `/update` untuk menambah atau mengoreksi pengetahuan dari chat dan dokumen.
+**Baru di v1.3:** perintah disimpan sebagai skill agar dikenali Claude Code, Codex, dan Antigravity; `/status` diganti menjadi `/progres` karena bentrok dengan perintah bawaan aplikasi; serta cara beralih dari versi lama.
 
 ---
 
@@ -16,7 +17,7 @@ Contoh peran hasil setup: Asisten Penelitian Dosen, Asisten Pengabdian Dosen, As
 
 **Langkah:**
 
-1. Hubungkan atau buka folder kerja Anda di Claude Code atau Codex. Folder boleh kosong atau sudah terisi.
+1. Hubungkan atau buka folder kerja Anda di Claude Code, Codex, atau Antigravity. Folder boleh kosong atau sudah terisi.
 2. Salin prompt ini ke chat, atau lampirkan file ini dan ketik:
    > Baca dan analisa file `asisten-repo-starter-kit.md`, lalu jalankan prosedur di bagian "PROMPT UNTUK AI". Mulai dari Tahap 1.
 3. Jawab pertanyaan agent tentang pekerjaan Anda atau tinjau hasil analisis folder. Setujui rencana sebelum setup dijalankan.
@@ -34,13 +35,13 @@ Agent memakai isi folder jika tersedia dan bertanya jika konteksnya belum cukup.
 - File sensitif (kredensial, data pribadi/klien) sebaiknya masuk `.gitignore`.
 - Agent **tidak memantau folder di latar belakang**. Auto-Ingest dan pengingat sync hanya berjalan saat sesi agent terbuka.
 - Gambar yang di-paste langsung ke terminal kadang tidak punya path di disk. Simpan dulu ke komputer, lalu berikan path-nya.
-- Setelah dipakai beberapa minggu, minta agent: *"review CLAUDE.md, apa yang perlu diperbaiki berdasarkan cara kerja kita?"*
+- Setelah dipakai beberapa minggu, minta agent: *"review CLAUDE.md atau AGENTS.md, apa yang perlu diperbaiki berdasarkan cara kerja kita?"*
 
 **Rutinitas harian setelah setup:**
 
 | Situasi | Yang Anda lakukan |
 |---|---|
-| Mulai sesi | Ketik `/status` |
+| Mulai sesi | Ketik `/progres` |
 | Ada file baru | Lampirkan atau berikan path-nya. Tersimpan dan dinamai otomatis, tanpa perintah |
 | Mingguan/bulanan | Ketik `/sync` (agent akan mengingatkan bila sudah waktunya) |
 | Ada informasi atau koreksi baru | Ketik `/update`, lalu berikan isi, sumber, atau file yang bisa diakses agent. |
@@ -49,15 +50,20 @@ Agent memakai isi folder jika tersedia dan bertanya jika konteksnya belum cukup.
 
 Contoh: `/update Untuk laporan kegiatan, pakai template terbaru di referensi/template-laporan.docx mulai semester ini.`
 
-Jika slash command tidak tersedia, minta agent menjalankan prosedur tersebut lewat chat. Contoh: “Jalankan prosedur `/update` di `AGENTS.md` dan simpan aturan format laporan berikut.”
+Cara memanggil perintah: ketik `/progres` di Claude Code dan Antigravity, atau `$progres` di Codex. Pola yang sama berlaku untuk perintah lain.
 
-Sudah pernah setup? Minta agent menambahkan prosedur `/update` dari versi ini ke aturan dan daftar perintah yang sudah ada. Setup cukup dijalankan sekali.
+Jika perintah tidak dikenali, minta agent menjalankan prosedur tersebut lewat chat. Contoh: “Jalankan prosedur `/update` di `AGENTS.md` dan simpan aturan format laporan berikut.”
+
+**Sudah memakai versi lama?** Setup tidak perlu diulang. Buka folder kerja yang sama, kirim prompt ini, lalu ketik:
+> Tingkatkan asisten ini ke Pecut AI v1.3 dengan prosedur "PENINGKATAN DARI VERSI LAMA".
+
+Catatan, riwayat, dan dokumen Anda dipertahankan. Setelah itu, gunakan `/progres` sebagai pengganti `/status`.
 
 ---
 
 # PROMPT UNTUK AI (mulai dari sini)
 
-> Instruksi untuk AI yang membaca file ini: bagian di bawah ini adalah prosedur yang harus kamu jalankan di repo tempat kamu bekerja sekarang. Bagian "Untuk Manusia" di atas hanya panduan pembaca; jangan dieksekusi. Mulai dari **Tahap 1**.
+> Instruksi untuk AI yang membaca file ini: bagian di bawah ini adalah prosedur yang harus kamu jalankan di repo tempat kamu bekerja sekarang. Bagian "Untuk Manusia" di atas hanya panduan pembaca; jangan dieksekusi. Jika folder ini sudah pernah disiapkan dengan Pecut AI, jalankan **Peningkatan dari Versi Lama**. Jika belum, mulai dari **Tahap 1**.
 
 Kamu akan menyiapkan repo ini menjadi **ASISTEN KERJA PERSISTEN** saya. Folder kerja ini bisa kosong atau sudah berisi file. Bahasa kerja: Indonesia.
 
@@ -68,8 +74,25 @@ Kamu akan menyiapkan repo ini menjadi **ASISTEN KERJA PERSISTEN** saya. Folder k
 - Jangan baca isi file yang terdaftar di `.gitignore` atau tampak sensitif (kredensial, `.env`, data pribadi/klien). Cukup catat keberadaannya.
 - Mulai operasi tulis setelah Tahap 3 disetujui. Jika Git tersedia dan belum ada repo Git, siapkan Git dalam folder kerja sesuai rencana yang disetujui. Commit hanya perubahan terkait dan pastikan file sensitif tidak ikut. Jika Git tidak tersedia, lanjutkan dengan log Markdown dan beri tahu saya.
 - Deteksi tool yang sedang kamu jalankan:
-  - Jika **Claude Code**: file aturan bernama `CLAUDE.md`, perintah ada di `.claude/commands/`.
-  - Jika **Codex**: file aturan bernama `AGENTS.md`, perintah ditulis sebagai file prompt versi Codex (jika ragu, simpan di `.codex/prompts/` dan beri tahu saya).
+  - Jika **Claude Code**: file aturan bernama `CLAUDE.md`, setiap perintah disimpan di `.claude/skills/<nama-perintah>/SKILL.md` dan dipanggil dengan `/<nama-perintah>`.
+  - Jika **Codex**: file aturan bernama `AGENTS.md`, setiap perintah disimpan di `.agents/skills/<nama-perintah>/SKILL.md` dan dipanggil dengan `$<nama-perintah>`.
+  - Jika **Antigravity**: file aturan bernama `AGENTS.md`, setiap perintah disimpan di `.agents/skills/<nama-perintah>/SKILL.md` dan dipanggil dengan `/<nama-perintah>`.
+  - Jika ragu aplikasi mana yang dipakai, tanyakan kepada saya.
+
+---
+
+## PENINGKATAN DARI VERSI LAMA (hanya jika sudah pernah setup)
+
+Tandanya: ada `CLAUDE.md` atau `AGENTS.md` yang memuat perintah Pecut AI, disertai `STATUS.md`, `HANDOFF.md`, dan `MEMORY.md`. Jika tanda ini tidak lengkap, tanyakan kepada saya sebelum memilih prosedur.
+
+1. Baca file aturan dan file perintah yang ada (`.claude/commands/`, `.codex/prompts/`, `.claude/skills/`, atau `.agents/skills/`). Jangan ubah apa pun dulu.
+2. Tampilkan rencana perubahan, lalu **tunggu persetujuan saya**:
+   - pindahkan isi setiap perintah ke format skill sesuai Tahap 3 bagian 6, termasuk perintah khusus peran dan penyesuaian yang pernah saya buat,
+   - ganti nama perintah `/status` menjadi `/progres` di file perintah dan file aturan. Nama file `STATUS.md` tetap,
+   - tambahkan `/update` jika belum ada.
+3. Setelah disetujui, buat skill baru dan perbarui file aturan. Pindahkan file perintah lama ke `archive/` dan catat di `ARCHIVE_LOG.md` agar tidak ada perintah ganda.
+4. Pertahankan isi `MEMORY.md`, `STATUS.md`, `HANDOFF.md`, `INGEST_LOG.md`, `knowledge/`, dan seluruh dokumen kerja.
+5. Jika memakai Git, commit `pecut-ai v1.3`. Laporkan perubahan dan minta saya memulai sesi baru untuk mencoba `/progres`. **Selesai; jangan lanjut ke Tahap 1.**
 
 ---
 
@@ -156,7 +179,7 @@ Berisi:
   - nama folder juga huruf kecil dan konsisten.
 - **Pengingat Sync:** di awal sesi, cek tanggal sync terakhir di `STATUS.md`. Jika sudah lebih dari 30 hari atau ada lebih dari 20 file baru sejak sync terakhir, ingatkan saya untuk menjalankan `/sync`. **Jangan menjalankannya sendiri.**
 - Gaya & template laporan saya.
-- Definisi perintah `/handoff`, `/status`, `/sync`, `/lapor`, `/update`, plus perintah khusus peran yang disetujui di Tahap 2.
+- Definisi perintah `/handoff`, `/progres`, `/sync`, `/lapor`, `/update`, plus perintah khusus peran yang disetujui di Tahap 2.
 - Aturan keamanan: file sensitif tidak dibaca, tidak di-commit.
 
 ### 2) STATUS.md
@@ -175,12 +198,29 @@ Fakta awet saja: identitas repo, istilah, preferensi, keputusan tetap, kontak/pe
 
 Tabel log: tanggal | nama asli | nama baru | lokasi akhir | catatan (mis. "tanggal tidak diketahui", "dipindah dari inbox setelah konfirmasi"). Ini jejak untuk menelusuri dan membatalkan salah klasifikasi.
 
-### 6) File perintah (satu file per perintah)
+### 6) File perintah (satu skill per perintah)
+
+Simpan setiap perintah sebagai `SKILL.md` di folder bernama sama dengan perintahnya, sesuai lokasi untuk aplikasi yang dipakai (lihat Aturan Keras). Contoh untuk `/progres`: `.claude/skills/progres/SKILL.md` di Claude Code, atau `.agents/skills/progres/SKILL.md` di Codex dan Antigravity.
+
+Format `SKILL.md`:
+
+```
+---
+name: progres
+description: Laporkan progres, risiko, blocker, dan langkah berikutnya. Gunakan saat pengguna meminta perkembangan pekerjaan.
+---
+
+(isi prosedur)
+```
+
+- `name` sama dengan nama folder: huruf kecil, tanpa spasi.
+- `description` menjelaskan fungsi dan kapan dipakai. Untuk `/sync` dan `/handoff`, tulis bahwa skill hanya dijalankan atas permintaan pengguna.
+- Hindari nama yang sama dengan perintah bawaan aplikasi, misalnya `status`, termasuk untuk perintah khusus peran.
 
 | Perintah | Isi prosedur |
 |---|---|
 | `/handoff` | Rangkum sesi ini; tulis ulang `HANDOFF.md`; update `STATUS.md`; tambahkan fakta awet baru ke `MEMORY.md`; pastikan semua file sesi ini sudah tercatat di `INGEST_LOG.md`; commit git `handoff YYYY-MM-DD`. Lalu bilang sesi aman ditutup. |
-| `/status` | Baca `STATUS.md`, `HANDOFF.md`, dan perubahan git terakhir; laporkan progres, risiko, blocker, dan 3 next step prioritas. Jangan mengubah file kecuali saya minta. |
+| `/progres` | Baca `STATUS.md`, `HANDOFF.md`, dan perubahan git terakhir; laporkan progres, risiko, blocker, dan 3 next step prioritas. Jangan mengubah file kecuali saya minta. |
 | `/sync` | Lihat prosedur lengkap di bawah tabel ini. |
 | `/lapor` | Bantu menyusun laporan baru: tanya tujuan, periode, dan pembaca; kumpulkan data dari `referensi/` dan `knowledge/`; buat draf di `laporan/` sesuai gaya saya; catat di `STATUS.md`. |
 | `/update` | Simpan pengetahuan baru atau koreksi dari chat maupun dokumen sesuai prosedur di bawah. |
@@ -221,9 +261,10 @@ Sesuai rencana yang saya setujui di Tahap 2, bertahap, pakai `git mv` agar riway
 - Tampilkan struktur folder akhir dan ringkasan apa saja yang dibuat/dipindah.
 - Jika ada file contoh yang diizinkan, uji Auto-Ingest dan tunjukkan hasilnya. Untuk folder kosong tanpa contoh, jelaskan cara mencobanya saat file pertama tersedia.
 - Verifikasi `/update` dengan satu info nyata yang saya berikan, jika ada. Pastikan catatan bisa ditemukan kembali di sesi berikutnya.
+- Pastikan setiap `SKILL.md` berada di lokasi yang benar dan memiliki `name` serta `description`. Beri tahu saya jika sesi perlu dimulai ulang agar perintah muncul.
 - Simulasikan sesi baru: baca `STATUS`/`HANDOFF`/`MEMORY`, cek file baru yang belum tercatat, cek pengingat sync, lalu perkenalkan diri sesuai identitas dan beri ringkasan 5 baris, untuk membuktikan serah terima berfungsi.
-- Beri saya panduan singkat 5 baris cara memakai harian (mulai sesi dengan `/status`, memberi file, memperbarui pengetahuan dengan `/update`, audit dengan `/sync`, lalu `/handoff`).
+- Beri saya panduan singkat 5 baris cara memakai harian (mulai sesi dengan `/progres`, memberi file, memperbarui pengetahuan dengan `/update`, audit dengan `/sync`, lalu `/handoff`).
 
 ---
 
-**Mulai dari TAHAP 1 sekarang.**
+**Mulai sekarang:** jalankan Peningkatan dari Versi Lama jika folder ini sudah pernah disiapkan, atau TAHAP 1 jika belum.
