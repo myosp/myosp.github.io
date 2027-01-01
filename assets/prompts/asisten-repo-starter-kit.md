@@ -19,12 +19,14 @@ Ibarat staf baru, asisten makin paham setelah Anda beri dokumen, contoh, dan kor
 
 | Folder | Asisten | Contoh tugas |
 |---|---|---|
-| `SKP-2027` | Asisten SKP | Mengumpulkan bukti kinerja dan menyusun draf realisasi |
+| `SKP` | Asisten SKP | Mengumpulkan bukti kinerja tiap tahun dan menyusun draf realisasi |
 | `BKD` | Asisten BKD | Merapikan bukti tridarma per semester dan membuat rekap |
 | `Penelitian` | Asisten Penelitian | Meringkas referensi, membantu draf proposal atau artikel |
 | `Pengabdian` | Asisten Pengabdian | Mengelola dokumen kegiatan dan menyusun laporan |
 | `Pengajaran` | Asisten Pengajaran | Menyusun RPS, materi, soal, dan rubrik |
 | `Administrasi` | Asisten Administrasi | Menyusun notulen dan merapikan arsip surat |
+
+Folder dipakai terus dari tahun ke tahun. Jangan membuat asisten baru setiap tahun, cukup bagi isinya per tahun, misalnya `SKP/2026/` dan `SKP/2027/`.
 
 **Langkah:**
 
