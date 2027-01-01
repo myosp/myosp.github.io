@@ -4,6 +4,7 @@
   const text = document.querySelector('#prompt-text');
   const copy = document.querySelector('#copy-prompt');
   const status = document.querySelector('#prompt-status');
+  const version = document.querySelector('#prompt-version');
   const error = document.querySelector('#prompt-error');
   const content = document.querySelector('#prompt-content');
   let resetTimer;
@@ -18,6 +19,10 @@
       const markdown = await response.text();
       if (!markdown.trim() || !/^# (?:Pecut AI|Asisten Repo Starter Kit[^\r\n]*)(?:\r?\n|$)/.test(markdown)) throw Error('Format prompt tidak sesuai');
       text.value = markdown;
+      const number = markdown.match(/^\*\*Versi:\*\* (.+)$/m)?.[1].trim();
+      const updated = markdown.match(/^\*\*Diperbarui:\*\* (.+)$/m)?.[1].trim();
+      version.textContent = [number && `Versi ${number}`, updated && `Diperbarui ${updated}`].filter(Boolean).join(' · ');
+      version.hidden = !version.textContent;
       copy.disabled = false;
       status.textContent = 'Prompt siap disalin.';
     } catch {
