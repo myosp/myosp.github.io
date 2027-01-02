@@ -100,7 +100,7 @@ const tools = [
   "category": "prompt",
   "icon": "document",
   "tone": "lavender",
-  "description": "Siapkan asisten untuk folder kerja Anda. Memerlukan akses AI berbayar."
+  "description": "Siapkan asisten Claude untuk folder kerja Anda. Perlu akun Claude berbayar."
  },
  {
   "id": "surat-izin",
