@@ -58,6 +58,9 @@
 .flow-example{background:var(--soft);border-radius:9px;padding:18px 20px;margin-top:14px}
 .flow-example h3{font-size:15px;font-weight:600;margin:0 0 8px}
 .flow-example ol{font-size:13px;line-height:1.8;color:var(--muted);margin:0;padding-left:20px}
+.rename-list{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.7}
+.rename-list li{display:grid;grid-template-columns:170px 20px minmax(0,1fr);gap:8px;padding:5px 0}
+.rename-list code:first-child{color:var(--muted)}
 .send-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 0}
 .send-options div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
 .send-options dt{font-size:14px;font-weight:600}
@@ -66,5 +69,5 @@
 .detail-body a{color:var(--accent);text-decoration:underline}
 @media(max-width:700px){.prompt-page{padding-top:28px;padding-bottom:32px}.prompt-hero{grid-template-columns:minmax(0,1fr) 135px;gap:8px;margin-bottom:24px}.prompt-hero h1{font-size:38px;letter-spacing:-1.2px}.prompt-intro{font-size:14px}.repo-art{align-self:start;margin-top:26px}.paid-badge{font-size:11px}.prompt-features{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.feature-card{padding:16px}.feature-card h3{font-size:14px}.feature-card p{font-size:13px}.section-caption{align-items:flex-start;flex-direction:column;gap:6px}.prompt-page h2{font-size:24px}.setup-steps{grid-template-columns:1fr;gap:16px}.setup-steps h3{margin-bottom:3px}.command-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;padding:16px}.prompt-content{padding:20px}.prompt-actions{flex-direction:column;align-items:stretch;gap:17px}.prompt-actions button{width:100%}#prompt-text{font-size:16px}.prompt-eyebrow{font-size:10px}}
 @media(max-width:450px){.prompt-hero{grid-template-columns:1fr;position:relative}.repo-art{display:none}.prompt-hero h1{font-size:42px}.prompt-intro br{display:none}}
-@media(max-width:700px){.send-options{grid-template-columns:1fr}.growth-list{grid-template-columns:1fr}}
+@media(max-width:700px){.rename-list li{grid-template-columns:20px minmax(0,1fr);gap:0 6px}.rename-list code:first-child{grid-column:1/-1}.send-options{grid-template-columns:1fr}.growth-list{grid-template-columns:1fr}}
 @media(max-width:450px){.assistant-examples{grid-template-columns:1fr}}
