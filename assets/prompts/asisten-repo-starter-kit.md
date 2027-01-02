@@ -31,7 +31,7 @@ Folder dipakai terus dari tahun ke tahun. Jangan membuat asisten baru setiap tah
 
 - Mengisi formulir di browser dengan data dari dokumen di folder.
 - Mengunggah berkas dari folder ke situs yang Anda buka.
-- Merapikan folder: file lama ditata dan dinamai ulang setelah Anda menyetujui rencananya, sedangkan file baru dari chat langsung dianalisa, dinamai, dan disimpan di tempatnya.
+- Merapikan folder: file lama ditata setelah Anda menyetujui rencananya, dan hanya nama yang berantakan yang diganti, sedangkan file baru dari chat langsung dianalisa, dinamai, dan disimpan di tempatnya.
 - Membuat draf laporan, notulen, surat, dan rekap.
 - Mencari informasi di dokumen dan memeriksa kelengkapan bukti.
 - Mengingat keputusan dan koreksi untuk pekerjaan berikutnya.
@@ -146,7 +146,7 @@ Berdasarkan analisis di atas, simpulkan: **"repo ini sebenarnya untuk apa?"** La
 
 Presentasikan, dengan identitas resmi sebagai dasar:
 
-- Struktur folder yang diusulkan beserta rencana pemindahan file lama (tabel: lokasi sekarang → lokasi baru, dan nama baru sesuai Aturan Penamaan). Untuk folder kosong, cukup usulkan struktur awal. **Belum dieksekusi.**
+- Struktur folder yang diusulkan beserta rencana pemindahan file lama (tabel: lokasi sekarang → lokasi baru, dan nama baru hanya untuk file yang namanya berantakan, lihat Aturan Penamaan). Untuk folder kosong, cukup usulkan struktur awal. **Belum dieksekusi.**
 - **Aturan Penamaan** yang disesuaikan dengan jenis dokumen di repo ini (daftar "jenis" dan pola nama).
 - Draf isi file aturan, `STATUS.md`, `MEMORY.md`, `INGEST_LOG.md`.
 - Daftar perintah yang akan dibuat, termasuk perintah khusus sesuai peran (mis. untuk sekretaris: notulen, rekap dokumen, pengingat tenggat).
@@ -224,7 +224,9 @@ Berisi:
   - `jenis` diambil dari daftar yang disepakati di Tahap 2 (contoh: laporan, notulen, surat, sk, data, foto, draf),
   - **jangan menambahkan tanggal ke semua file.** Tambahkan pembeda sesingkat mungkin hanya jika ada beberapa file sejenis yang tertukar, misalnya `notulen-rapat-jurusan-oktober.docx`. Untuk pekerjaan tahunan, pakai folder tahun,
   - tanggal dokumen cukup dicatat di `INGEST_LOG.md`. Jika tidak diketahui, tulis `tidak diketahui`,
-  - nama folder juga huruf kecil dan konsisten.
+  - nama folder juga huruf kecil dan konsisten,
+  - **untuk file yang sudah ada, ganti nama hanya jika berantakan:** tidak menjelaskan isinya (`Scan0012.pdf`, `IMG_2231.jpg`, `Document1.docx`), memakai kata seperti `FIX` atau `final (2)`, atau membingungkan. Jika namanya sudah jelas, biarkan walaupun polanya berbeda,
+  - jangan ganti nama atau memindahkan file yang dirujuk file lain (misalnya Excel yang saling terhubung) tanpa memberi tahu saya risikonya.
 - **Pengingat Sync:** di awal sesi, cek tanggal sync terakhir di `STATUS.md`. Jika sudah lebih dari 30 hari atau ada lebih dari 20 file baru sejak sync terakhir, tawarkan untuk merapikan folder (`/sync`). **Jangan menjalankannya tanpa persetujuan saya.**
 - Gaya & template laporan saya.
 - Definisi prosedur `/progres`, `/sync`, `/lapor`, `/update`, plus perintah khusus peran yang disetujui di Tahap 2.
@@ -283,7 +285,7 @@ description: Laporkan progres, risiko, blocker, dan langkah berikutnya. Gunakan 
 
 **Prosedur `/sync`:**
 
-1. **Audit menyeluruh:** baca ulang struktur folder, `STATUS.md`, `MEMORY.md`, `knowledge/`, `INGEST_LOG.md`. Cari: duplikat, file salah tempat, penamaan yang melenceng dari Aturan Penamaan, isi `inbox/` yang tertinggal, serta info yang kedaluwarsa atau saling bertentangan (mis. tenggat yang sudah lewat, keputusan lama yang sudah diganti).
+1. **Audit menyeluruh:** baca ulang struktur folder, `STATUS.md`, `MEMORY.md`, `knowledge/`, `INGEST_LOG.md`. Cari: duplikat, file salah tempat, nama file yang berantakan menurut Aturan Penamaan, isi `inbox/` yang tertinggal, serta info yang kedaluwarsa atau saling bertentangan (mis. tenggat yang sudah lewat, keputusan lama yang sudah diganti).
 2. **Tampilkan tabel usulan:** file/info | masalah | tindakan yang diusulkan. **Minta persetujuan** (saya boleh setuju, tolak, atau ubah per baris).
 3. **Eksekusi dengan aturan arsip bertingkat:**
    - Info usang di `MEMORY.md`/`STATUS.md`/`knowledge/`: dihapus dari file aktif, dicatat satu baris di `ARCHIVE_LOG.md`.
@@ -299,7 +301,7 @@ Tambahkan pola file sensitif yang kamu temukan.
 
 ### 7) Rapikan file lama jika ada
 
-Sesuai rencana yang saya setujui di Tahap 2, bertahap, pakai `git mv` agar riwayat terjaga, ganti nama sesuai Aturan Penamaan, catat di `INGEST_LOG.md` (nama asli → nama baru). Commit per tahap.
+Sesuai rencana yang saya setujui di Tahap 2, bertahap, pakai `git mv` agar riwayat terjaga, ganti nama hanya file yang namanya berantakan, catat di `INGEST_LOG.md` (nama asli → nama baru). Commit per tahap.
 
 ---
 
