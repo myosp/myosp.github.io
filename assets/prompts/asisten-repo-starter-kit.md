@@ -5,7 +5,7 @@
 **Bahasa:** Indonesia
 **Khusus untuk:** Claude (Claude Code). Perlu akun Claude berbayar, misalnya Pro atau Max.
 
-**Baru di v1.6:** Prinsip Folder Rapi, agar struktur folder tetap sederhana, konsisten, dan mudah dicari seiring bertambahnya file.
+**Baru di v1.6:** nama file lebih sederhana tanpa tanggal, serta Prinsip Folder Rapi agar struktur folder tetap ringkas dan mudah dicari.
 
 ---
 
@@ -108,6 +108,7 @@ Tandanya: ada `CLAUDE.md` (atau `AGENTS.md` dari versi lama) yang memuat perinta
    - ganti nama perintah `/status` menjadi `/progres` di file perintah dan file aturan. Nama file `STATUS.md` tetap,
    - tambahkan `/update` jika belum ada,
    - tambahkan aturan **Chat Bebas**, **Simpan Otomatis**, **Kerja di Browser**, dan **Prinsip Folder Rapi** dari Tahap 3 bagian 1 ke file aturan (ganti jika versi lamanya sudah ada),
+   - ganti **Aturan Penamaan** dengan versi baru tanpa tanggal. Berlaku untuk file baru. Nama file lama jangan diubah, kecuali saya meminta dan menyetujui daftarnya,
    - jika hanya ada `AGENTS.md`, salin aturannya ke `CLAUDE.md`,
    - jadikan `/handoff` opsional: pindahkan hal yang masih berlaku dari `HANDOFF.md` ke `STATUS.md`, dan hapus kewajiban menjalankannya di akhir sesi. Pertahankan perintahnya jika saya masih memakainya.
 3. Setelah disetujui, buat skill baru dan perbarui file aturan. Pindahkan file perintah lama ke `archive/` dan catat di `ARCHIVE_LOG.md` agar tidak ada perintah ganda.
@@ -212,16 +213,17 @@ Berisi:
   2. **Analisa isinya**, bukan hanya nama file: jenis dokumen, tanggal, topik, proyek terkait.
   3. Tentukan folder tujuan dan nama standar sesuai Aturan Penamaan.
   4. Jika jenis dan tujuan jelas: **langsung simpan di lokasi final** dengan nama standar.
-  5. Jika ragu (bisa masuk 2 folder, tanggal tidak jelas, jenis ambigu): simpan sementara di `inbox/` dan ajukan **satu** pertanyaan singkat.
+  5. Jika ragu (bisa masuk 2 folder atau jenis ambigu): simpan sementara di `inbox/` dan ajukan **satu** pertanyaan singkat.
   6. Jika mirip atau sama dengan file yang sudah ada: beri tahu saya, jangan simpan dobel.
-  7. Jika nama bentrok: tambahkan `_v2`, `_v3`; jangan menimpa.
+  7. Jika nama bentrok: untuk versi baru dari dokumen yang sama, tambahkan `-v2`, `-v3`. Untuk dokumen berbeda, tambahkan pembeda singkat. Jangan menimpa.
   8. Ekstrak poin penting ke `knowledge/` bila relevan.
   9. Catat di `INGEST_LOG.md`, perbarui `STATUS.md`, lalu commit git.
-  10. Laporkan **satu baris**, mis.: `Tersimpan: laporan/2026-spmi/2026-10-15_notulen_rapat-tinjauan-manajemen.docx`
-- **Aturan Penamaan:** format `YYYY-MM-DD_jenis_deskripsi-singkat_vN.ext`
-  - huruf kecil, pakai tanda hubung, tanpa spasi/karakter khusus,
-  - `jenis` diambil dari daftar yang disepakati di Tahap 2 (contoh: laporan, notulen, surat, sk, data, referensi, draf),
-  - tanggal = tanggal dokumen (bukan tanggal upload) bila diketahui; jika tidak diketahui, pakai tanggal hari ini dan tandai di `INGEST_LOG.md`,
+  10. Laporkan **satu baris**, mis.: `Tersimpan: laporan/notulen-rapat-tinjauan-manajemen.docx`
+- **Aturan Penamaan:** nama pendek dan jelas, tanpa tanggal. Pola: `jenis-topik.ext`, misalnya `notulen-rapat-jurusan.docx` atau `sk-panitia-seminar.pdf`.
+  - huruf kecil, pakai tanda hubung, tanpa spasi/karakter khusus, idealnya 2 sampai 5 kata,
+  - `jenis` diambil dari daftar yang disepakati di Tahap 2 (contoh: laporan, notulen, surat, sk, data, foto, draf),
+  - **jangan menambahkan tanggal ke semua file.** Tambahkan pembeda sesingkat mungkin hanya jika ada beberapa file sejenis yang tertukar, misalnya `notulen-rapat-jurusan-oktober.docx`. Untuk pekerjaan tahunan, pakai folder tahun,
+  - tanggal dokumen cukup dicatat di `INGEST_LOG.md`. Jika tidak diketahui, tulis `tidak diketahui`,
   - nama folder juga huruf kecil dan konsisten.
 - **Pengingat Sync:** di awal sesi, cek tanggal sync terakhir di `STATUS.md`. Jika sudah lebih dari 30 hari atau ada lebih dari 20 file baru sejak sync terakhir, tawarkan untuk merapikan folder (`/sync`). **Jangan menjalankannya tanpa persetujuan saya.**
 - Gaya & template laporan saya.
@@ -238,7 +240,7 @@ Fakta awet saja: identitas repo, istilah, preferensi, keputusan tetap, kontak/pe
 
 ### 4) INGEST_LOG.md
 
-Tabel log: tanggal | nama asli | nama baru | lokasi akhir | catatan (mis. "tanggal tidak diketahui", "dipindah dari inbox setelah konfirmasi"). Ini jejak untuk menelusuri dan membatalkan salah klasifikasi.
+Tabel log: tanggal masuk | tanggal dokumen | nama asli | nama baru | lokasi akhir | catatan (mis. "tanggal tidak diketahui", "dipindah dari inbox setelah konfirmasi"). Ini jejak untuk menelusuri dan membatalkan salah klasifikasi.
 
 ### 5) File perintah (satu skill per perintah)
 
