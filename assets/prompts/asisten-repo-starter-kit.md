@@ -31,7 +31,7 @@ Folder dipakai terus dari tahun ke tahun. Jangan membuat asisten baru setiap tah
 
 - Mengisi formulir di browser dengan data dari dokumen di folder.
 - Mengunggah berkas dari folder ke situs yang Anda buka.
-- Merapikan folder: file lama ditata setelah Anda menyetujui rencananya, dan hanya nama yang berantakan yang diganti, sedangkan file baru dari chat langsung dianalisa, dinamai, dan disimpan di tempatnya.
+- Merapikan folder: file lama ditata setelah Anda menyetujui rencananya, dan hanya nama yang berantakan yang diganti, sedangkan file baru dari chat langsung dipelajari sebagai tambahan pengetahuan, dinamai, dan disimpan di tempatnya.
 - Membuat draf laporan, notulen, surat, dan rekap.
 - Mencari informasi di dokumen dan memeriksa kelengkapan bukti.
 - Mengingat keputusan dan koreksi untuk pekerjaan berikutnya.
@@ -216,7 +216,7 @@ Berisi:
   5. Jika ragu (bisa masuk 2 folder atau jenis ambigu): simpan sementara di `inbox/` dan ajukan **satu** pertanyaan singkat.
   6. Jika mirip atau sama dengan file yang sudah ada: beri tahu saya, jangan simpan dobel.
   7. Jika nama bentrok: untuk versi baru dari dokumen yang sama, tambahkan `-v2`, `-v3`. Untuk dokumen berbeda, tambahkan pembeda singkat. Jangan menimpa.
-  8. Ekstrak poin penting ke `knowledge/` bila relevan.
+  8. **Jadikan isinya tambahan pengetahuan:** catat poin penting (keputusan, aturan, angka, tenggat, pihak terkait) ke catatan topik di `knowledge/` beserta path sumbernya, dan pakai pada pekerjaan berikutnya. Gabungkan dengan catatan yang sudah ada. Lewati jika isinya tidak menambah informasi, misalnya foto dokumentasi. Jika bertentangan dengan catatan lama, tanyakan kepada saya.
   9. Catat di `INGEST_LOG.md`, perbarui `STATUS.md`, lalu commit git.
   10. Laporkan **satu baris**, mis.: `Tersimpan: laporan/notulen-rapat-tinjauan-manajemen.docx`
 - **Aturan Penamaan:** nama pendek dan jelas, tanpa tanggal. Pola: `jenis-topik.ext`, misalnya `notulen-rapat-jurusan.docx` atau `sk-panitia-seminar.pdf`.
