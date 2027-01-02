@@ -47,7 +47,7 @@
     clearTimeout(resetTimer);
     if (copied) {
       copy.querySelector('span').textContent = 'Tersalin';
-      status.textContent = 'Prompt berhasil disalin. Tempelkan ke percakapan dengan agen AI.';
+      status.textContent = 'Prompt berhasil disalin. Tempelkan ke percakapan dengan Claude.';
       resetTimer = setTimeout(() => { copy.querySelector('span').textContent = 'Salin prompt'; }, 2500);
     } else {
       status.textContent = 'Prompt sudah dipilih. Gunakan menu Salin atau tekan Ctrl+C (Windows) atau Cmd+C (Mac).';
