@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="Prompt khusus Claude untuk menyiapkan asisten yang mengelola berkas, menyusun laporan, mengisi formulir di browser, dan mengunggah dokumen. Perlu akun Claude berbayar.">
+  <title>Pecut AI — myOSP</title>
+  <link rel="icon" href="assets/myosp-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="prompt-repo.css?v=10">
+  <script src="prompt-repo.js?v=1.5" defer></script>
+  <script src="header.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#copy-prompt">Langsung ke tombol Salin prompt</a>
+  <header class="header"><div class="wrap nav"><a class="brand" href="./" aria-label="myOSP, beranda"><img class="brand-mark" src="assets/myosp-icon.svg" alt="" width="38" height="38"><span><span class="brand-name"><b>my</b>OSP</span><span class="brand-label">Otomasi Sistem Permesinan</span></span></a><nav aria-label="Navigasi utama"><a href="./#tools">← Beranda</a></nav></div></header>
+  <main class="wrap prompt-page">
+    <section class="prompt-hero" aria-labelledby="prompt-title">
+      <div><p class="prompt-eyebrow">PROMPT AI</p><h1 id="prompt-title">Pecut <em>AI</em></h1><p class="prompt-intro">Ubah folder kerja biasa menjadi asisten pribadi yang mengenal pekerjaan Anda. Asisten ini dapat membuat dan mengedit dokumen, merapikan berkas, sampai mengisi formulir di browser. Khusus untuk pengguna Claude.</p><span class="paid-badge"><span aria-hidden="true">✦</span> Perlu akun Claude berbayar, misalnya Pro atau Max</span></div>
+      <svg class="repo-art" viewBox="0 0 280 230" fill="none" aria-hidden="true">
+<circle cx="143" cy="115" r="98" fill="#f1ede4"/><path d="M65 65h40m75 0h35M65 167h40m75 0h35M65 65v102m150-102v102" stroke="#cec6b8" stroke-dasharray="4 5"/>
+<rect x="96" y="44" width="96" height="141" rx="10" fill="#f3e6db" stroke="#dfcfbe" transform="rotate(8 144 115)"/>
+<rect x="85" y="37" width="100" height="144" rx="10" fill="#fffefa" stroke="#d9d2c6"/>
+<rect x="102" y="55" width="30" height="30" rx="8" fill="#e8ecdf"/>
+<path d="m111 70 4 4 8-10" stroke="#69795b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103 103h63m-63 14h49m-49 14h57m-57 14h33" stroke="#d6d0c5" stroke-width="4" stroke-linecap="round"/>
+<rect x="38" y="140" width="43" height="43" rx="12" fill="#ebe7f1" stroke="#d8d0e2"/>
+<path d="M50 156h8l3 3h10v14H50z" stroke="#857495" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="210" cy="67" r="24" fill="#b45d43"/>
+<path d="M200 67h20m-10-10v20" stroke="#fffefa" stroke-width="2" stroke-linecap="round"/>
+<circle cx="201" cy="160" r="6" fill="#9baa86"/><circle cx="53" cy="83" r="4" fill="#cf795c"/>
+</svg>
+    </section>
+    <section class="explain-section" aria-labelledby="explain-title">
+      <h2 id="explain-title">Apa itu Pecut AI?</h2>
+      <p>Bayangkan Anda punya asisten baru. Pada hari pertama, ia belum mengenal pekerjaan Anda. Setelah Anda beri dokumen, contoh, dan koreksi, ia makin paham cara kerja Anda.</p>
+      <p>Pecut AI bekerja seperti itu. Prompt ini menanamkan semacam <strong>“otak” asisten</strong> di dalam folder kerja Anda. Otak itu berupa catatan tentang tugas, keputusan, dan kebiasaan kerja Anda. Claude membacanya setiap kali mulai, jadi Anda tidak perlu menjelaskan semuanya dari awal.</p>
+      <ol class="growth-list">
+        <li><b>Hari pertama</b><span>Asisten mengenal isi folder dan tugasnya.</span></li>
+        <li><b>Setelah beberapa minggu</b><span>Asisten mengingat format, istilah, dan koreksi yang Anda berikan.</span></li>
+        <li><b>Setelah satu semester</b><span>Asisten punya riwayat kerja yang bisa dipakai untuk laporan berikutnya.</span></li>
+      </ol>
+      <p class="explain-note">Asisten makin pintar karena catatannya bertambah, jadi rajinlah memberi dokumen dan koreksi.</p>
+      <p class="explain-note"><strong>Gunakan secara bertanggung jawab.</strong> Claude hanya alat bantu dan bisa keliru. Keputusan, isi, dan keaslian dokumen tetap tanggung jawab Anda. Jangan masukkan data pribadi mahasiswa, dokumen rahasia, atau kata sandi.</p>
+    </section>
+    <section class="explain-section" aria-labelledby="ability-title">
+      <h2 id="ability-title">Apa saja yang bisa dilakukan?</h2>
+      <p>Semua dikerjakan berdasarkan dokumen dan catatan di folder Anda. Cukup minta lewat chat.</p>
+      <div class="prompt-features assistant-examples">
+        <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8zM14 3v5h5M9 12h6M9 16h6"/></svg></span><h3>Membuat dokumen</h3><p>Sebutkan nama kegiatannya. Claude mencari dokumennya di folder, lalu menyusun draf laporan, notulen, surat, atau rekap.</p><p class="ask-example">“Buatkan draf laporan kegiatan Pelatihan PLC.”</p></article>
+        <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></span><h3>Mengedit berkas yang ada</h3><p>Lampirkan pedoman atau sebutkan perubahannya. Claude langsung memperbaiki berkas di folder, tanpa membuatnya dari awal.</p><p class="ask-example">“Perbaiki laporan Pelatihan PLC sesuai pedoman terbaru ini.”</p></article>
+        <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5h7l2 3h9v12H3z"/><path d="M12 11v6m-3-3 3 3 3-3"/></svg></span><h3>Menyimpan dan merapikan berkas</h3><p>Kirim berkas lewat chat. Claude membaca isinya, memberi nama rapi, dan menyimpannya di tempat yang tepat.</p><p class="ask-example">“Ini SK terbaru, tolong disimpan.”</p></article>
+        <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><h3>Mencari dan memeriksa</h3><p>Claude mencari informasi di semua dokumen dan menunjukkan kelengkapannya.</p><p class="ask-example">“Kegiatan mana yang dokumennya belum lengkap?”</p></article>
+        <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18M7 13h5M7 16h3m5-3h3v3h-3z"/></svg></span><h3>Mengisi formulir dan mengunggah berkas</h3><p>Claude membuka situs, mengisi kolomnya dengan data dari folder, lalu melampirkan berkas yang sesuai.</p><p class="ask-example">“Isi formulir di situs ini, lalu unggah sertifikat dan SK-nya.”</p></article>
+        <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4H9zM5 9h14v12H5zM9 13h6M9 17h4"/><path d="M7 5H4v4m13-4h3v4"/></svg></span><h3>Mengingat dan melanjutkan</h3><p>Claude mencatat keputusan, koreksi, dan perkembangan kerja secara otomatis.</p><p class="ask-example">“Sampai mana pekerjaan kita?”</p></article>
+      </div>
+      <div class="flow-example"><h3>Contoh: mengisi data kinerja di situs</h3><ol><li>Claude membuka situsnya di browser bawaan atau Chrome, lalu Anda login sendiri.</li><li>Anda meminta, “Isi kegiatan semester ini dan unggah buktinya.”</li><li>Claude bertanya, mau dibantu isi saja atau ditangani sampai selesai.</li><li>Claude mencocokkan data di folder dan menunjukkan rencana isiannya.</li><li>Setelah Anda setuju, Claude mengisi kolom dan mengunggah berkas.</li></ol><dl class="send-options"><div><dt>Bantu isi saja</dt><dd>Claude berhenti setelah mengisi. Anda memeriksa dan menekan tombol kirim. Disarankan untuk data penting, seperti SKP dan BKD.</dd></div><div><dt>Tangani sampai selesai</dt><dd>Claude mengisi, memeriksa ulang, lalu mengirim atas izin Anda. Cocok untuk isian biasa.</dd></div></dl><p class="flow-note">Pembayaran, tanda tangan, pernyataan persetujuan, dan penghapusan data tetap Anda lakukan sendiri.</p></div>
+    </section>
+    <section class="explain-section" aria-labelledby="tidy-title">
+      <h2 id="tidy-title">Folder kerja jadi rapi</h2>
+      <p>Setelah Pecut AI dijalankan, folder kerja Anda tertata rapi dan enak diakses. Susunannya sederhana, nama berkasnya jelas, dan dokumen mudah dicari.</p>
+      <ol class="growth-list">
+        <li><b>Berkas lama ditata ulang</b><span>Claude membuat folder dan subfolder yang diperlukan, lalu memindahkan berkas ke tempat yang sesuai. Hanya nama yang berantakan yang diganti. Semua menunggu persetujuan Anda.</span></li>
+        <li><b>Berkas baru langsung masuk tempatnya</b><span>Tambahkan berkas lewat chat saja agar lebih simpel. Claude mempelajari isinya sebagai tambahan pengetahuan, merapikan namanya, lalu menyimpannya di folder yang sesuai. Jika Anda menaruhnya langsung di folder, beri tahu Claude lewat chat.</span></li>
+        <li><b>Perubahan tercatat</b><span>Nama asli dan nama baru dicatat, sehingga berkas mudah ditelusuri.</span></li>
+      </ol>
+      <div class="flow-example"><h3>Contoh perubahan nama berkas</h3><ul class="rename-list"><li><code>Scan0012.pdf</code><span aria-hidden="true">→</span><code>referensi/sk-panitia-seminar.pdf</code></li><li><code>notulen FIX (2).docx</code><span aria-hidden="true">→</span><code>laporan/notulen-rapat-jurusan.docx</code></li><li><code>IMG_2231.jpg</code><span aria-hidden="true">→</span><code>referensi/foto-kegiatan-pengabdian.jpg</code></li></ul><p class="flow-note">Jika ragu, Claude bertanya dulu. Berkas yang sama tidak disimpan dua kali, dan berkas tidak dihapus permanen tanpa persetujuan Anda.</p></div>
+    </section>
+    <section class="explain-section" aria-labelledby="examples-title">
+      <h2 id="examples-title">Satu folder, satu asisten</h2>
+      <p>Buat folder terpisah untuk setiap jenis pekerjaan, lalu jalankan prompt di masing-masing folder. Setiap asisten berdiri sendiri dan punya catatannya sendiri, sehingga urusan SKP tidak tercampur dengan penelitian. Berikut contohnya:</p>
+      <div class="prompt-features assistant-examples">
+        <article class="feature-card"><h3>Asisten SKP</h3><p class="folder-name">Folder <b>SKP</b></p><p>Kumpulkan bukti kinerja tiap tahun, cocokkan dengan target, dan susun draf realisasi.</p><p class="ask-example">“Dokumen apa yang belum saya simpan untuk triwulan ini?”</p></article>
+        <article class="feature-card"><h3>Asisten BKD</h3><p class="folder-name">Folder <b>BKD</b></p><p>Rapikan bukti kegiatan tridarma per semester dan siapkan rekapnya.</p><p class="ask-example">“Rekap kegiatan semester ini beserta buktinya.”</p></article>
+        <article class="feature-card"><h3>Asisten Penelitian</h3><p class="folder-name">Folder <b>Penelitian</b></p><p>Simpan ringkasan referensi, catat perkembangan, dan rapikan data serta daftar pustaka.</p><p class="ask-example">“Ringkas referensi yang baru saya tambahkan.”</p></article>
+        <article class="feature-card"><h3>Asisten Pengabdian</h3><p class="folder-name">Folder <b>Pengabdian</b></p><p>Kelola proposal, surat mitra, daftar hadir, dan laporan kegiatan.</p><p class="ask-example">“Periksa kelengkapan dokumen kegiatan ini.”</p></article>
+        <article class="feature-card"><h3>Asisten Administrasi</h3><p class="folder-name">Folder <b>Administrasi</b></p><p>Susun notulen, rapikan arsip surat, dan catat tenggat pekerjaan.</p><p class="ask-example">“Ubah catatan rapat ini menjadi notulen.”</p></article>
+        <article class="feature-card"><h3>Asisten lainnya</h3><p class="folder-name">Folder <b>sesuai kebutuhan</b></p><p>Anda bebas menentukan nama folder dan tugas asistennya.</p><p class="ask-example">“Kamu asisten arsip kegiatan saya.”</p></article>
+      </div>
+      <p class="explain-note">Ini hanya contoh. Mulailah dari satu folder yang paling sering Anda kerjakan.</p>
+    </section>
+    <section class="setup-section" aria-labelledby="setup-title">
+      <div class="section-caption"><h2 id="setup-title">Cara memulai</h2><span>Satu kali per folder</span></div>
+      <ol class="setup-steps">
+        <li><span class="step-number" aria-hidden="true">01</span><div><h3>Buka folder kerja</h3><p>Buat folder khusus, misalnya <b>SKP</b>. Satu folder ini dipakai terus, dan isinya dapat dibagi per tahun. Di aplikasi Claude untuk komputer, buka tab <b>Code</b>, lalu pilih folder itu.</p></div></li>
+        <li><span class="step-number" aria-hidden="true">02</span><div><h3>Kirim prompt</h3><p>Tekan <b>Salin prompt</b> di bagian bawah halaman ini, lalu tempel dan kirim di percakapan.</p></div></li>
+        <li><span class="step-number" aria-hidden="true">03</span><div><h3>Jawab dan setujui</h3><p>Claude akan bertanya tentang tugasnya. Jawab seperti menjelaskan kepada rekan baru, misalnya “Kamu asisten SKP saya”. Periksa rencananya, lalu setujui.</p></div></li>
+      </ol>
+    </section>
+    <section class="daily-section" aria-labelledby="daily-title">
+      <h2 id="daily-title">Cara pakai: chat saja seperti biasa</h2>
+      <p class="daily-intro">Tidak perlu menghafal perintah. Bicaralah seperti kepada rekan kerja, misalnya:</p>
+      <dl class="command-list">
+        <div><dt>Melanjutkan</dt><dd>“Sampai mana pekerjaan kita?”</dd></div>
+        <div><dt>Membuat laporan</dt><dd>“Buatkan draf laporan pengabdian semester ini.”</dd></div>
+        <div><dt>Memberi koreksi</dt><dd>“Mulai sekarang pakai template yang baru, ya.”</dd></div>
+        <div><dt>Menambah berkas</dt><dd>“Ini SK terbaru, tolong disimpan.”</dd></div>
+        <div><dt>Merapikan</dt><dd>“Coba cek dan rapikan folder ini.”</dd></div>
+      </dl>
+      <details class="guide-detail"><summary>Apakah harus membuat percakapan baru atau menutup sesi?</summary><div class="detail-body"><p>Tidak. Anda boleh terus memakai percakapan yang sama. Jika sudah panjang, Claude dapat meringkasnya otomatis.</p><p>Ringkasan bisa melewatkan detail. Karena itu, asisten menyimpan keputusan, koreksi, dan perkembangan pekerjaan ke catatan di folder selama bekerja.</p></div></details>
+      <details class="guide-detail"><summary>Cara memperbarui pengetahuan asisten</summary><div class="detail-body"><p>Sampaikan saja lewat chat, atau lampirkan dokumennya. Misalnya, <q>Mulai semester ini, gunakan format laporan terbaru di folder referensi.</q></p><p>Asisten mencatat sumber dan tanggalnya untuk dipakai seterusnya.</p></div></details>
+      <details class="guide-detail"><summary>Cara menambah berkas baru</summary><div class="detail-body"><p><b>Lewat chat (disarankan).</b> Lampirkan berkasnya di percakapan. Claude langsung mempelajari isinya, merapikan namanya, dan menyimpannya di folder yang sesuai.</p><p><b>Langsung ke folder.</b> Jika berkasnya banyak, Anda boleh menyeretnya ke folder kerja. Setelah itu, beri tahu lewat chat, <q>Saya baru menambah berkas di folder, tolong dipelajari dan dirapikan.</q> Claude tidak memantau folder saat percakapan tidak berjalan.</p></div></details>
+      <details class="guide-detail"><summary>Cara mengaktifkan pengisian formulir di browser</summary><div class="detail-body"><p>Dari percakapan di folder kerja, cukup minta, “Buka situs ini.” Claude membuka browsernya dari aplikasi Claude dan tetap dapat membaca berkas di folder Anda. Ada dua browser yang bisa dipakai:</p><p><b>Browser bawaan Claude.</b> Tidak perlu memasang apa pun. Login sendiri di situsnya saat pertama kali.</p><p><b>Chrome.</b> Dipakai jika situsnya tidak bisa dibuka di browser bawaan, atau jika Anda ingin memakai Chrome yang sudah login. Hubungkan sekali saja:</p><ol><li>Di aplikasi Claude, buka <b>Settings</b>, lalu <b>Connectors</b>.</li><li>Pilih <b>Claude in Chrome</b>, tekan <b>Configure</b>, lalu aktifkan.</li><li>Pasang <a href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" target="_blank" rel="noopener noreferrer">ekstensinya di Chrome</a> jika diminta, lalu masuk dengan akun Claude yang sama.</li></ol><p>Setelah terhubung, minta, “Buka situs ini di Chrome.” Mulailah dari aplikasi Claude, bukan dari panel ekstensi di Chrome, agar Claude tetap terhubung ke folder kerja. Jika ada kendala, lihat <a href="https://support.claude.com/en/articles/12012173-getting-started-with-claude-in-chrome" target="_blank" rel="noopener noreferrer">panduan resmi Claude</a>.</p><p>Anda sendiri yang mengisi kata sandi, kode OTP, dan CAPTCHA. Tampilan situs tertentu mungkin tidak dapat diisi otomatis. Jika berkas tidak bisa dilampirkan, Claude menunjukkan berkasnya dan Anda yang melampirkan.</p></div></details>
+      <details class="guide-detail"><summary>Perintah singkat (opsional)</summary><div class="detail-body"><p>Jika suka jalan pintas, tersedia <code>/progres</code>, <code>/lapor</code>, <code>/update</code>, dan <code>/sync</code>. Chat biasa juga cukup.</p></div></details>
+      <details class="guide-detail"><summary>Cara beralih dari versi lama</summary><div class="detail-body"><p>Buka folder kerja yang sama, kirim prompt terbaru, lalu ketik <q>Tingkatkan asisten ini ke versi terbaru Pecut AI.</q> Tinjau rencananya sebelum menyetujui. Catatan dan dokumen Anda dipertahankan.</p><p>Sejak v1.3, <code>/status</code> diganti menjadi <code>/progres</code> karena nama lama bentrok dengan perintah bawaan aplikasi.</p></div></details>
+    </section>
+    <section class="prompt-content" aria-labelledby="content-title" aria-busy="true" id="prompt-content">
+      <div class="prompt-actions"><div><p class="prompt-eyebrow">MARKDOWN</p><h2 id="content-title">Prompt Pecut AI</h2><p>Salin atau unduh prompt lengkap dalam format Markdown.</p><p id="prompt-version" hidden></p></div><button class="primary-button" id="copy-prompt" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8zM14 3v5h5M9 12h6M9 16h6"/></svg><span>Salin prompt</span></button></div>
+      <p id="prompt-status" role="status" aria-live="polite">Memuat prompt…</p>
+      <div class="prompt-error" id="prompt-error" role="alert" hidden><p>Prompt belum dapat dimuat.</p><button class="text-button" id="retry-prompt" type="button">Muat ulang prompt</button></div>
+      <details class="prompt-preview" id="prompt-preview"><summary>Lihat isi prompt (Markdown)</summary><label class="sr-only" for="prompt-text">Isi prompt dalam Markdown asli</label><textarea id="prompt-text" readonly spellcheck="false" rows="16" aria-describedby="prompt-status"></textarea></details>
+      <a class="prompt-download" href="assets/prompts/asisten-repo-starter-kit.md" download>Unduh prompt (.md) ↗</a>
+    </section>
+  </main>
+  <footer class="wrap footer"><div><a class="footer-brand" href="./">myOSP</a><p>D3 Otomasi Sistem Permesinan · Politeknik ATI Makassar</p></div><a class="text-button" href="./#tools">Kembali ke beranda</a></footer>
+  <noscript><p class="noscript">Untuk menyalin prompt, <a href="assets/prompts/asisten-repo-starter-kit.md">buka berkas Markdown</a>.</p></noscript>
+</body>
+</html>
